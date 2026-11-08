@@ -1,0 +1,36 @@
+from flask_sqlalchemy import SQLAlchemy # Import SQLAlchemy from the Flask-SQLAlchemy package.SQLAlchemy helps us communicate with our database.
+from datetime import datetime, timezone  # Import date and time utilities
+
+db = SQLAlchemy()# Create a SQLAlchemy object called 'db'. This will be connected to our Flask application in app.py.
+
+
+class User(db.Model):# create a class. db.model tells sqlalchemy this represents a table in database
+
+    id = db.Column(  
+        db.Integer,
+        primary_key=True # primary_key=True makes each user's ID unique.
+    ) 
+    username = db.Column(  # Create a 'username' column.
+        db.String(80),     # String(80) allows a maximum of 80 characters.
+        unique=True,       # unique=True prevents duplicate usernames.
+        nullable=False     # nullable=False means a username is required.
+    )
+    email = db.Column(     # Create an 'email' column.
+        db.String(120),    # String(120) allows up to 120 characters.          
+        unique=True,       # unique=True prevents duplicate email addresses.
+        nullable=False     # nullable=False means an email address is required.
+    )
+    password_hash = db.Column(    # Create a column for the user's password hash.
+        db.String(255),           # String(255) provides space for the hashed value.
+        nullable=False       
+    )
+
+
+
+class AnalysisHistory(db.Model):  # Create a table for email analysis history
+    id = db.Column(db.Integer, primary_key=True)  # Unique analysis record ID
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)  # Link the record to a user
+    suspicious = db.Column(db.Boolean, nullable=False)  # Store whether indicators were detected
+    keyword_count = db.Column(db.Integer, default=0)  # Store the number of suspicious keywords
+    suspicious_url_count = db.Column(db.Integer, default=0)  # Store the number of flagged URLs
+    analysed_at = db.Column(db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))  # Record the analysis time
