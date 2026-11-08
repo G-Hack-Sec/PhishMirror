@@ -32,15 +32,32 @@ def analyse_email(email_data):  # Analyse the parsed email
     }
 
 
-def check_suspicious_urls(urls):  # Analyse URLs extracted from an email
-    suspicious_urls = []  # Store URLs that contain suspicious indicators
-    for url in urls:  # Examine each URL
-        try:  # Handle URLs that may contain invalid data
-            hostname = urlsplit(url).hostname  # Extract the URL hostname
+
+def check_suspicious_urls(urls):  # Analyse URLs for suspicious indicators
+    suspicious_urls = []  # Store flagged URLs and explanations
+    for url in urls:  # Examine each extracted URL
+        try:  # Handle invalid URL formats
+            parsed_url = urlsplit(url)  # Separate the URL into components
+            hostname = parsed_url.hostname  # Extract the destination hostname
             if hostname is None:  # Skip URLs without a hostname
                 continue
-            ipaddress.ip_address(hostname)  # Check whether the hostname is an IP address
-            suspicious_urls.append(url)  # Record URLs that use an IP address
-        except ValueError:  # Ignore hostnames that are not valid IP addresses
+            reasons = []  # Store reasons why this URL is suspicious
+            if parsed_url.scheme.lower() == "http":  # Check whether the URL uses unencrypted HTTP
+                reasons.append("URL uses HTTP instead of HTTPS, so the connection is not encrypted")  # Explain the security risk
+            if "@" in parsed_url.netloc:  # Check for misleading user information
+                reasons.append("URL contains an @ symbol that may hide the real destination")
+            try:  # Check whether the hostname is an IP address
+                ipaddress.ip_address(hostname)  # Validate the IP address
+                reasons.append("URL uses an IP address instead of a domain name")
+            except ValueError:  # Hostname is not a valid IP address
+                pass
+            if reasons:  # Record URLs with suspicious indicators
+                suspicious_urls.append({  # Store the URL and its explanations
+                    "url": url,
+                    "reasons": reasons
+                })
+
+        except ValueError:  # Skip URLs that cannot be parsed
             continue
-    return suspicious_urls  # Return URLs containing IP addresses
+
+    return suspicious_urls  # Return flagged URLs with explanations

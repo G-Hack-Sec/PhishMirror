@@ -9,6 +9,7 @@ from detection.analyser import analyse_email  # Import the phishing analyser
 
 load_dotenv()
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 128 * 1024  # Limit incoming HTTP request bodies to 128 KB
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]  # Sign Flask session cookies
 app.config["SESSION_COOKIE_HTTPONLY"] = True  # Prevent JavaScript reading session cookies
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"  # Limit cross-site cookie sending
@@ -89,17 +90,17 @@ def analyse():  # Handle incoming email analysis requests
         return jsonify({"error": "Invalid JSON data"}), 400
     raw_email = data.get("email")  # Extract the submitted email text
     if not isinstance(raw_email, str) or not raw_email.strip():  # Validate the email input
-        return jsonify({"error": "Email content is required"}), 400
+            return jsonify({"error": "Email content is required"}), 400
+    if len(raw_email.encode("utf-8")) > 100_000:  # Limit email content to 100 KB
+        return jsonify({"error": "Email content exceeds the 100 KB limit"}), 413  # Reject oversized submissions
     
     parsed_email = parse_email(raw_email)  # Extract the email information
-
     result = analyse_email(parsed_email)  # Analyse the phishing indicators
-
     history = AnalysisHistory(  # Create a new analysis history record
-    user_id=session["user_id"],  # Associate the result with the logged-in user
-    suspicious=result["suspicious"],  # Save whether suspicious indicators were found
-    keyword_count=result["keyword_count"],  # Save the number of suspicious phrases
-    suspicious_url_count=result["suspicious_url_count"]  # Save the number of flagged URLs
+        user_id=session["user_id"],  # Associate the result with the logged-in user
+        suspicious=result["suspicious"],  # Save whether suspicious indicators were found
+        keyword_count=result["keyword_count"],  # Save the number of suspicious phrases
+        suspicious_url_count=result["suspicious_url_count"]  # Save the number of flagged URLs
 )
     db.session.add(history)  # Add the new record to the database session
     db.session.commit()  # Save the record permanently in SQLite
