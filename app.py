@@ -119,14 +119,16 @@ def get_history():  # Handle history requests
         AnalysisHistory.id.desc()
     ).limit(50).all()  # Retrieve the user's latest 50 analysis records
     history = []  # Create a list for the results
-    for record in records:  # Process each database record
-          history.append({  # Add the analysis details
+    for record in records:  # Process each database record   
+        history.append({  # Add the analysis details
             "id": record.id,
             "suspicious": record.suspicious,
             "keyword_count": record.keyword_count,
             "suspicious_url_count": record.suspicious_url_count,
+            "misleading_link_count": record.misleading_link_count,
             "analysed_at": record.analysed_at.isoformat()
         })
+
     return jsonify({"history": history}), 200  # Return the history as JSON
 
 if __name__ == "__main__":# Only start the development server when this file is executed directly. 

@@ -72,5 +72,26 @@ Content-Type: text/html; charset=utf-8
         self.assertEqual(history.misleading_link_count, 1)  # Confirm the correct count was saved
 
 
+    def test_history_includes_misleading_links(self):  # Verify history returns misleading-link counts
+        with self.client.session_transaction() as session:
+            session["user_id"] = 1  # Simulate an authenticated user
+
+        history = AnalysisHistory(  # Create a sample analysis record
+            user_id=1,
+            suspicious=True,
+            keyword_count=0,
+            suspicious_url_count=0,
+            misleading_link_count=1
+        )
+        db.session.add(history)  # Add the record to the test database
+        db.session.commit()  # Save the test record
+
+        response = self.client.get("/api/history")  # Request the user's analysis history
+        self.assertEqual(response.status_code, 200)  # Confirm the request succeeded
+
+        records = response.get_json()["history"]  # Extract the returned records
+        self.assertEqual(len(records), 1)  # Confirm one record was returned
+        self.assertEqual(records[0]["misleading_link_count"], 1)  # Verify the new field
+
 if __name__ == "__main__":  # Run tests when executed directly
     unittest.main()
