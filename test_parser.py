@@ -30,8 +30,11 @@ print("Suspicious:", analysis["suspicious"])  # Display whether suspicious langu
 print("Detected Keywords:", analysis["detected_keywords"])  # Display matched phrases
 print("Keyword Count:", analysis["keyword_count"])  # Display the number of matches
 
-
-test_urls = ["https://www.example.com/login", "http://192.0.2.10/login"]  # Define sample URLs
+test_urls = [
+    "https://www.example.com/login",  # Normal domain URL
+    "http://192.0.2.10/login",  # IP-based URL
+    "https://trusted-bank.example@phishing.example/login"  # URL containing misleading user information
+]
 
 suspicious_links = check_suspicious_urls(test_urls)  # Analyse the sample URLs
 
