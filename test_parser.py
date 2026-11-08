@@ -1,43 +1,35 @@
 
-from detection.parser import parse_email  # Import our email parser
-from detection.analyser import analyse_email  # Import the phishing analyser
-from detection.analyser import check_suspicious_urls  # Import the URL checker
+import unittest  # Import Python's built-in testing framework
+from detection.parser import parse_email  # Import the email parser
 
-sample_email = """From: security@fake-bank.com
-To: customer@example.com
-Subject: Urgent Account Verification
+class TestEmailParser(unittest.TestCase):  # Group email parsing tests
 
-Dear Customer,
+    def test_sender_and_subject(self):  # Check sender and subject extraction
+        email = "From: sender@example.com\nSubject: Test Email\n\nHello"
+        result = parse_email(email)
+        self.assertEqual(result["sender"], "sender@example.com")
+        self.assertEqual(result["subject"], "Test Email")
 
-Your bank account has been suspended.
-Click the link below to verify your account immediately.
-https://verify-account.example.com/login
-http://192.0.2.10/login
-Regards,
-Security Team
-"""  # Create a sample phishing email
+    def test_email_body(self):  # Check email body extraction
+        email = "From: sender@example.com\nSubject: Test\n\nHello World"
+        result = parse_email(email)
+        self.assertIn("Hello World", result["body"])
 
-result = parse_email(sample_email)  # Parse the sample email
+    def test_url_extraction(self):  # Check URL extraction from plain text
+        email = "From: sender@example.com\nSubject: Test\n\nVisit https://example.com/login"
+        result = parse_email(email)
+        self.assertIn("https://example.com/login", result["urls"])
 
-print("Sender:", result["sender"])  # Display the sender
-print("Subject:", result["subject"])  # Display the subject
-print("Body:", result["body"])  # Display the email body
-print("URLs:", result["urls"])  # Display extracted links
+    def test_misleading_html_link(self):  # Check misleading hyperlink detection
+        email = """From: sender@example.com
+Subject: Account Notice
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
 
-analysis = analyse_email(result)  # Send the parsed email to the analyser
+<a href="https://phishing.example/login">https://www.paypal.com</a>"""
+        result = parse_email(email)
+        self.assertEqual(len(result["misleading_links"]), 1)
 
-print("Suspicious:", analysis["suspicious"])  # Display whether suspicious language was found
-print("Detected Keywords:", analysis["detected_keywords"])  # Display matched phrases
-print("Keyword Count:", analysis["keyword_count"])  # Display the number of matches
+if __name__ == "__main__":  # Run tests when executed directly
+    unittest.main()
 
-test_urls = [
-    "https://www.example.com/login",  # Normal domain URL
-    "http://192.0.2.10/login",  # IP-based URL
-    "https://trusted-bank.example@phishing.example/login"  # URL containing misleading user information
-]
-
-suspicious_links = check_suspicious_urls(test_urls)  # Analyse the sample URLs
-
-print("Suspicious URLs:", suspicious_links)  # Display URLs using IP addresses
-print("Flagged URLs:", analysis["suspicious_urls"])  # Display suspicious URLs found in the email
-print("Flagged URL Count:", analysis["suspicious_url_count"])  # Display the number of flagged URLs

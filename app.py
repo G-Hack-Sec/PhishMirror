@@ -13,8 +13,7 @@ app.config["MAX_CONTENT_LENGTH"] = 128 * 1024  # Limit incoming HTTP request bod
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]  # Sign Flask session cookies
 app.config["SESSION_COOKIE_HTTPONLY"] = True  # Prevent JavaScript reading session cookies
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"  # Limit cross-site cookie sending
-
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///phishmirror.db" #SQLite will store our application data in a file
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("TEST_DATABASE_URI", "sqlite:///phishmirror.db")  # Use a test database when explicitly configured
 
 db.init_app(app)# Connect the database object to our Flask application.
 
