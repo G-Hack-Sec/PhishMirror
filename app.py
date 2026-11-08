@@ -56,18 +56,13 @@ def login():  # Define the login endpoint
 
 @app.route("/dashboard", methods=["GET"])  # Define a protected dashboard endpoint
 def dashboard():  # Handle dashboard requests
-
     user_id = session.get("user_id")  # Retrieve the logged-in user's ID
-
     if user_id is None:  # Check whether the user has a session
         return jsonify({"error": "Login required"}), 401
-
     user = db.session.get(User, user_id)  # Retrieve the user from SQLite
-
     if user is None:  # Handle accounts that no longer exist
         session.clear()  # Remove the invalid session
         return jsonify({"error": "Login required"}), 401
-
     return jsonify({  # Return the authenticated user's details
         "message": "Welcome to PhishMirror!",
         "username": user.username,
@@ -96,12 +91,19 @@ def analyse():  # Handle incoming email analysis requests
     
     parsed_email = parse_email(raw_email)  # Extract the email information
     result = analyse_email(parsed_email)  # Analyse the phishing indicators
+
+    # ! Todo: Risk scoring will be integrated when Laximan's scoring module is ready
+    # ! Todo: The scoring module will use the phishing indicators in the result dictionary
+
+    
     history = AnalysisHistory(  # Create a new analysis history record
         user_id=session["user_id"],  # Associate the result with the logged-in user
         suspicious=result["suspicious"],  # Save whether suspicious indicators were found
         keyword_count=result["keyword_count"],  # Save the number of suspicious phrases
-        suspicious_url_count=result["suspicious_url_count"]  # Save the number of flagged URLs
-)
+        suspicious_url_count=result["suspicious_url_count"],  # Save the number of flagged URLs
+        misleading_link_count=result["misleading_link_count"]  # Save the number of misleading hyperlinks
+    )
+
     db.session.add(history)  # Add the new record to the database session
     db.session.commit()  # Save the record permanently in SQLite
     return jsonify(result), 200  # Send the analysis result to the frontend

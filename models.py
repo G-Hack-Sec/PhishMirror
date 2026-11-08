@@ -33,4 +33,5 @@ class AnalysisHistory(db.Model):  # Create a table for email analysis history
     suspicious = db.Column(db.Boolean, nullable=False)  # Store whether indicators were detected
     keyword_count = db.Column(db.Integer, default=0)  # Store the number of suspicious keywords
     suspicious_url_count = db.Column(db.Integer, default=0)  # Store the number of flagged URLs
+    misleading_link_count = db.Column(db.Integer, nullable=False, default=0)  # Store the number of misleading hyperlinks
     analysed_at = db.Column(db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))  # Record the analysis time
