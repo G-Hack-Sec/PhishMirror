@@ -25,8 +25,6 @@ class User(db.Model):# create a class. db.model tells sqlalchemy this represents
         nullable=False       
     )
 
-
-
 class AnalysisHistory(db.Model):  # Create a table for email analysis history
     id = db.Column(db.Integer, primary_key=True)  # Unique analysis record ID
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)  # Link the record to a user
@@ -35,3 +33,12 @@ class AnalysisHistory(db.Model):  # Create a table for email analysis history
     suspicious_url_count = db.Column(db.Integer, default=0)  # Store the number of flagged URLs
     misleading_link_count = db.Column(db.Integer, nullable=False, default=0)  # Store the number of misleading hyperlinks
     analysed_at = db.Column(db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))  # Record the analysis time
+
+
+class TrainingProgress(db.Model):  # Store user phishing training results
+    id = db.Column(db.Integer, primary_key=True)  # Unique record ID
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)  # Link to user
+    scenario_id = db.Column(db.String(100), nullable=False)  # Training scenario identifier
+    score = db.Column(db.Integer, nullable=False)  # Score achieved
+    max_score = db.Column(db.Integer, nullable=False)  # Maximum possible score
+    completed_at = db.Column(db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))  # Completion time
