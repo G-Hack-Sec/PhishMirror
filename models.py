@@ -3,9 +3,7 @@ from datetime import datetime, timezone  # Import date and time utilities
 
 db = SQLAlchemy()# Create a SQLAlchemy object called 'db'. This will be connected to our Flask application in app.py.
 
-
 class User(db.Model):# create a class. db.model tells sqlalchemy this represents a table in database
-
     id = db.Column(  
         db.Integer,
         primary_key=True # primary_key=True makes each user's ID unique.
