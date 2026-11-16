@@ -1,0 +1,71 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f6fa; color: #192d3a; font: 16px/1.6 system-ui, sans-serif; }
+a { color: #076d6b; }
+
+.banner { padding: 12px 24px; background: #fff0cc; color: #563d00; text-align: center; font-size: 14px; }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 5%;
+  background: #102b39;
+}
+
+header a { color: #e5f1f4; text-decoration: none; }
+.brand { font-size: 26px; font-weight: 800; letter-spacing: -1px; }
+.brand span, nav a[aria-current] { color: #6de0bd; }
+nav { display: flex; flex: 1; flex-wrap: wrap; gap: 12px; }
+nav a[aria-current] { border-bottom: 2px solid; }
+.account { font-size: 14px; }
+
+main { max-width: 1120px; min-height: 65vh; margin: 45px auto; padding: 0 24px; }
+.eyebrow { color: #456273; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; }
+h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.15; letter-spacing: -1.4px; }
+
+.card {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 28px;
+  background: white;
+  border: 1px solid #d5e0e7;
+  border-radius: 16px;
+}
+
+label { display: block; margin: 18px 0 7px; font-weight: 650; }
+
+input {
+  width: 100%;
+  padding: 12px;
+  color: #192d3a;
+  border: 1px solid #8299a8;
+  border-radius: 7px;
+  font: inherit;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #076d6b;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#status:not(:empty) { padding: 15px; background: #e4f3ee; border-left: 4px solid #076d6b; }
+footer { padding: 30px 24px; border-top: 1px solid #d5e0e7; color: #536978; text-align: center; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 10px; top: 10px; background: white; padding: 10px; }
+:focus-visible { outline: 3px solid #dd8c20; outline-offset: 3px; }
+
+@media (max-width: 720px) {
+  header { gap: 14px; }
+  nav { order: 3; flex-basis: 100%; }
+  .account { margin-left: auto; }
+  main { margin-top: 28px; }
+  .card { padding: 20px; }
+}
