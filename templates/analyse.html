@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analyse | PhishMirror</title>
+
+  <link rel="stylesheet" href="analyse.css">
+  <script src="analyse.js" defer></script>
+</head>
+
+<body data-page="analyse">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="preview-banner">
+    <strong>DESIGN PREVIEW</strong> · No backend connected.
+    Forms do not send or save data.
+  </div>
+
+  <header>
+    <a class="brand" href="home.html">Phish<span>Mirror</span></a>
+
+    <nav aria-label="Main navigation">
+      <a href="home.html">Home</a>
+      <a href="register.html">Register</a>
+      <a href="login.html">Log in</a>
+      <a href="analyse.html" aria-current="page">Analyse</a>
+      <a href="history.html">History</a>
+      <a href="training.html">Training</a>
+      <a href="progress.html">Progress</a>
+    </nav>
+
+    <div class="account">
+      <a id="loginLink" href="login.html">Log in</a>
+      <button id="logoutButton" type="button" hidden>Log out</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <p class="eyebrow">PHISHING AWARENESS · UNIVERSITY PROJECT</p>
+
+    <h1>Inspect an email</h1>
+
+    <p>
+      Paste the complete email, including its sender, subject and body.
+      Links are displayed as text.
+    </p>
+
+    <section class="card">
+      <form id="analyseForm">
+        <label for="emailInput">Email text</label>
+
+        <textarea
+          id="emailInput"
+          rows="12"
+          placeholder="From: sender@example.com&#10;Subject: Account update&#10;&#10;Paste the email here…"
+          aria-describedby="byteCount"
+          required
+        ></textarea>
+
+        <p id="byteCount">0 / 100,000 UTF-8 bytes</p>
+
+        <button type="submit">Analyse email</button>
+      </form>
+    </section>
+
+    <section id="results" class="card" aria-labelledby="resultTitle" hidden>
+      <h2 id="resultTitle"></h2>
+      <p>No detection result can guarantee that an email is safe.</p>
+      <div id="indicators" class="grid"></div>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer>
+    PhishMirror · Pause. Inspect. Learn.
+    <br>
+    <small>Detection indicators cannot guarantee an email is safe.</small>
+  </footer>
+</body>
+</html>

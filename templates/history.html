@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>History | PhishMirror</title>
+  <link rel="stylesheet" href="history.css">
+  <script src="history.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="banner">
+    <strong>DESIGN PREVIEW</strong> · No backend connected. Forms do not send or save data.
+  </div>
+
+  <header>
+    <a class="brand" href="index.html">Phish<span>Mirror</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+      <a href="login.html">Log in</a>
+      <a href="analyse.html">Analyse</a>
+      <a href="history.html" aria-current="page">History</a>
+      <a href="training.html">Training</a>
+      <a href="progress.html">Progress</a>
+    </nav>
+    <a class="account" href="login.html">Log in</a>
+  </header>
+
+  <main id="main">
+    <p class="eyebrow">PHISHING AWARENESS · UNIVERSITY PROJECT</p>
+    <h1>Your analysis history</h1>
+    <p>Your latest 50 analyses, newest first. Times are shown as supplied by the server; its timezone is not specified.</p>
+
+    <button id="refreshHistory" type="button">Refresh history</button>
+
+    <div class="card">
+      <table>
+        <caption>Saved email analysis summaries</caption>
+        <thead>
+          <tr>
+            <th scope="col">Date / time</th>
+            <th scope="col">Result</th>
+            <th scope="col">Keywords</th>
+            <th scope="col">URLs</th>
+            <th scope="col">Misleading links</th>
+          </tr>
+        </thead>
+        <tbody id="historyRows"></tbody>
+      </table>
+
+      <p id="historyEmpty">
+        No backend connected. Saved analyses will appear here after integration.
+      </p>
+    </div>
+
+    <p id="status" role="status"></p>
+  </main>
+
+  <footer>
+    PhishMirror · Pause. Inspect. Learn.<br>
+    <small>Detection indicators cannot guarantee an email is safe.</small>
+  </footer>
+</body>
+</html>
