@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8"> <!-- Character encoding -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive layout -->
+    <title>PhishMirror | Phishing Simulation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <!-- Load shared dashboard styling -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/simulation.css') }}">
+    <!-- Load simulation page styling -->
+    <meta name="csrf-token" content="{{ csrf_token() }}"> <!-- CSRF token for JavaScript -->
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <aside class="dashboard-sidebar"> <!-- Sidebar -->
+
+            <a href="{{ url_for('home') }}" class="sidebar-brand">
+                <span class="sidebar-brand-icon">✓</span>
+                <span>PhishMirror</span>
+            </a>
+
+            <nav class="sidebar-navigation" aria-label="Workspace navigation">
+
+                <p class="sidebar-label">WORKSPACE</p>
+
+
+                <a href="{{ url_for('dashboard_page') }}" class="sidebar-link"> <!-- Open Dashboard through Flask -->
+                    <span class="sidebar-icon">▦</span> <!-- Dashboard icon -->
+                    <span>Dashboard</span> <!-- Dashboard label -->
+                </a>
+
+                <a href="{{ url_for('analyser_page') }}" class="sidebar-link">
+                    <!-- Open Email Analyser through Flask -->
+                    <span class="sidebar-icon">▣</span> <!-- Analyser icon -->
+                    <span>Email Analyser</span> <!-- Analyser label -->
+                </a>
+
+                <a href="{{ url_for('history_page') }}" class="sidebar-link">
+                    <!-- Open Analysis History through Flask -->
+                    <span class="sidebar-icon">◷</span> <!-- History icon -->
+                    <span>Analysis History</span> <!-- History label -->
+                </a>
+
+                <a href="{{ url_for('simulation_page') }}" class="sidebar-link active" aria-current="page">
+                    <!-- Highlight the current Simulation page -->
+                    <span class="sidebar-icon">◎</span> <!-- Simulation icon -->
+                    <span>Phishing Simulation</span> <!-- Simulation label -->
+                </a>
+
+                <a href="{{ url_for('training_page') }}" class="sidebar-link">
+                    <!-- Open Training Progress through Flask -->
+                    <span class="sidebar-icon">▤</span> <!-- Training icon -->
+                    <span>Training Progress</span> <!-- Training label -->
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-tip-card">
+                    <span class="sidebar-tip-icon">⬡</span>
+                    <h3>Stay one step ahead</h3>
+                    <p>A little practice goes a long way.</p>
+                    <a href="{{ url_for('training_page') }}">Continue learning →</a>
+                </div>
+
+                <div class="sidebar-user">
+                    <strong>{{ username }}</strong>
+                    <span>Student account</span>
+                </div>
+
+                <a href="#" class="sidebar-logout" id="logout-btn"> <!-- Handled by main.js -->
+                    <span>⇥</span>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+
+        </aside> <!-- End sidebar -->
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+
+                <div class="dashboard-breadcrumb">
+                    <span>Workspace</span>
+                    <span class="breadcrumb-divider">›</span>
+                    <strong>Phishing Simulation</strong>
+                </div>
+
+                <div class="dashboard-top-actions">
+                    <span class="workspace-badge">{{ username }}</span> <!-- Display logged-in username -->
+                    <button type="button" class="top-icon-button" aria-label="Help">?</button>
+                    <button type="button" class="top-icon-button" aria-label="Notifications">♧</button>
+                </div>
+
+            </header>
+
+            <div class="dashboard-content">
+
+                <section class="simulation-heading">
+                    <h1>Phishing Simulation</h1>
+                    <p>Practise spotting threats in a safe environment. No real emails are sent.</p>
+                </section>
+
+                <section class="simulation-question-panel" aria-label="Simulation question">
+
+                    <div class="simulation-panel-header">
+                        <h2 id="scenario-title">Delivery scams</h2>
+                        <span class="simulation-question-count" id="question-count">Question 2 of 5</span>
+                    </div>
+
+                    <div class="simulation-progress-track">
+                        <div class="simulation-progress-fill" id="simulation-progress"></div>
+                    </div>
+
+                    <div class="simulation-question-grid">
+
+                        <article class="simulation-email">
+                            <h3 id="email-subject">Delivery on hold: action required</h3>
+
+                            <div class="simulation-email-meta">
+                                <p id="email-from">From: Parcel Support &lt;deliveries@parcel-update.net&gt;</p>
+                                <p id="email-to">To: alex@university.edu</p>
+                            </div>
+
+                            <div class="simulation-email-body" id="email-body">
+                                <p>Hello,</p>
+                                <p>We couldn't complete your delivery. A small redelivery fee of £1.99 is required.
+                                    Please update your payment details within 12 hours to prevent your parcel being
+                                    returned.</p>
+                                <p>Arrange delivery: parcel-update.net/redeliver</p>
+                                <p>Parcel Support</p>
+                            </div>
+                        </article>
+
+                        <div class="simulation-answer-panel">
+
+                            <h3>What do you notice?</h3>
+
+                            <p class="simulation-hint" id="question-hint">
+                                Consider the sender's domain, the request for payment and the urgency of the message.
+                            </p>
+
+                            <p class="simulation-answer-label">How would you classify this email?</p>
+
+                            <div class="simulation-answer-options">
+                                <button type="button" class="simulation-answer-button" data-answer="safe">Safe</button>
+                                <button type="button" class="simulation-answer-button"
+                                    data-answer="suspicious">Suspicious</button>
+                                <button type="button" class="simulation-answer-button"
+                                    data-answer="phishing">Phishing</button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="simulation-feedback" id="simulation-feedback" role="status" aria-live="polite" hidden>
+                        <h3 id="feedback-title"></h3>
+                        <p id="feedback-text"></p>
+                    </div>
+
+                    <div class="simulation-panel-footer">
+                        <p id="simulation-instruction">Select an answer to see the explanation.</p>
+                        <button type="button" class="simulation-submit-button" id="simulation-submit" disabled>
+                            Submit Answer
+                        </button>
+                    </div>
+
+                </section>
+
+            </div> <!-- End dashboard content -->
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/simulation.js') }}" defer></script>
+    <!-- Load simulation JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+
+</html>

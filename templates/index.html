@@ -1,0 +1,298 @@
+<!DOCTYPE html> <!-- Tell the browser to use HTML5 -->
+<html lang="en"> <!-- Start the HTML document -->
+
+<head> <!-- Start the page configuration -->
+
+    <meta charset="UTF-8"> <!-- Support standard text characters -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Make the page responsive -->
+
+    <title>PhishMirror | Cybersecurity Awareness</title> <!-- Set the browser tab title -->
+
+    <link rel="stylesheet" href="../static/css/style.css"> <!-- Load the landing page CSS using Live Server -->
+
+</head> <!-- End the page configuration -->
+
+<body> <!-- Start the visible content of the webpage -->
+
+
+    <header class="navbar"> <!-- Create the navigation bar -->
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/phishmirror-hero.png') }}" alt="" class="logo-image">
+            <span>PhishMirror</span>
+        </div>
+
+        <nav class="nav-links"> <!-- Create the centre navigation links -->
+            <a href="#features">Features</a> <!-- Jump to the features section -->
+            <a href="#how-it-works">How it works</a> <!-- Jump to the explanation section -->
+            <a href="#about">About the project</a> <!-- Jump to the project information -->
+        </nav> <!-- End the centre navigation -->
+
+        <div class="nav-actions">
+            {% if logged_in %}
+            <a href="{{ url_for('dashboard_page') }}" class="nav-button">
+                Go to Dashboard
+            </a>
+            {% else %}
+            <a href="{{ url_for('login_page') }}" class="login-button">
+                Login
+            </a>
+            <a href="{{ url_for('register_page') }}" class="nav-button">
+                Get Started
+            </a>
+            {% endif %}
+        </div>
+
+    </header> <!-- End the navigation bar -->
+
+
+
+
+    <main> <!-- Start the main content of the website -->
+
+        <!-- HERO SECTION -->
+        <section class="hero"> <!-- Create the two-column hero section -->
+
+            <div class="hero-content"> <!-- Start the left-hand column -->
+
+                <span class="hero-label">YOUR FIRST LINE OF DEFENCE</span> <!-- Display the introductory label -->
+
+                <h1>Think Before<br>You Click.</h1> <!-- Display the main heading on two lines -->
+
+                <p>Spot phishing emails. Understand the warning signs. Build the confidence to stay one step ahead.</p>
+                <!-- Explain PhishMirror's purpose -->
+
+                <div class="hero-buttons"> <!-- Group the action buttons -->
+
+                    <a href="{{ url_for('register_page') }}" class="primary-button">Get Started</a>
+                    <!-- Link to registration -->
+
+                    <a href="{{ url_for('login_page') }}" class="secondary-button">Login</a> <!-- Link to login -->
+
+                </div> <!-- End the button container -->
+
+                <p class="hero-note">Learn safely. Analyse with confidence.</p> <!-- Display the reassurance message -->
+
+            </div> <!-- End the left-hand column -->
+
+
+            <div class="hero-demo"> <!-- Start the demo panel -->
+
+                <div class="demo-header">
+                    <span>▣ EMAIL THREAT ANALYSIS</span>
+                    <span class="demo-badge">Demo</span>
+                </div>
+
+                <div class="demo-email"> <!-- Create the suspicious email preview -->
+
+                    <h3>Your account needs verification</h3> <!-- Display the email subject -->
+
+                    <p>support@secure-account-mail.com</p> <!-- Display the example sender -->
+
+                    <p>"Verify your password within 24 hours to avoid account suspension."</p>
+                    <!-- Display the suspicious email message -->
+
+                </div> <!-- End the email preview -->
+
+
+                <div class="demo-warning"> <!-- Create the phishing warning panel -->
+
+                    <h3>⚠ Phishing detected</h3> <!-- Display the phishing warning -->
+
+                    <p>High risk · 3 warning signs found</p> <!-- Display the demonstration risk result -->
+
+                </div> <!-- End the warning panel -->
+
+
+                <ul class="demo-indicators"> <!-- List the example phishing indicators -->
+
+                    <li>⚠ Suspicious sender domain</li> <!-- Identify the suspicious sender -->
+
+                    <li>⚠ Urgent language detected</li> <!-- Identify the urgency tactic -->
+
+                    <li>⚠ Unverified link destination</li> <!-- Identify the link warning -->
+
+                </ul> <!-- End the indicators list -->
+
+            </div> <!-- End the email analysis demonstration -->
+
+        </section> <!-- End the Hero section -->
+
+
+
+        <!-- FEATURES SECTION -->
+        <section id="features" class="features"> <!-- Create the Features section -->
+
+            <h2>A clearer view of every threat.</h2> <!-- Display the heading from Figma -->
+
+            <div class="feature-grid"> <!-- Arrange three feature cards in a grid -->
+
+                <article class="feature-card"> <!-- Start the Email Analysis card -->
+
+                    <span class="feature-icon">▣</span> <!-- Display the email analysis icon -->
+
+                    <h3>Email Analysis</h3> <!-- Display the feature name -->
+
+                    <p>Look beyond the inbox. Uncover risky links, suspicious senders and manipulation tactics.</p>
+                    <!-- Explain the email analysis feature -->
+
+                    <a href="{{ url_for('analyser_page') }}">Analyse an email →</a>
+
+                </article> <!-- End the Email Analysis card -->
+
+
+                <article class="feature-card"> <!-- Start the Phishing Simulation card -->
+
+                    <span class="feature-icon">◎</span> <!-- Display the simulation icon -->
+
+                    <h3>Phishing Simulation</h3> <!-- Display the feature name -->
+
+                    <p>Practise with realistic email scenarios in a safe environment. Learn before it is real.</p>
+                    <!-- Explain the simulation feature -->
+
+                    <a href="{{ url_for('simulation_page') }}">Explore simulations →</a>
+
+                </article> <!-- End the Phishing Simulation card -->
+
+
+                <article class="feature-card"> <!-- Start the Adaptive Training card -->
+
+                    <span class="feature-icon">▤</span> <!-- Display the training icon -->
+
+                    <h3>Adaptive Training</h3> <!-- Display the feature name -->
+
+                    <p>Turn your weak spots into strengths with focused lessons that grow with you.</p>
+                    <!-- Explain the adaptive training feature -->
+
+                    <a href="{{ url_for('training_page') }}">Build your skills →</a>
+
+                </article> <!-- End the Adaptive Training card -->
+
+            </div> <!-- End the feature grid -->
+
+        </section> <!-- End the Features section -->
+
+
+
+        <!-- HOW IT WORKS SECTION -->
+        <section id="how-it-works" class="how-it-works"> <!-- Create the How it works section -->
+
+            <h2>From uncertainty to understanding.</h2> <!-- Display the section heading -->
+
+            <div class="steps-grid"> <!-- Arrange the three steps horizontally -->
+
+                <div class="step"> <!-- Start the first step -->
+
+                    <span class="step-number">01</span> <!-- Display step number one -->
+
+                    <h3>Submit an email</h3> <!-- Display the first step title -->
+
+                    <p>Paste email text or upload an .eml file.</p> <!-- Explain how to submit an email -->
+
+                </div> <!-- End the first step -->
+
+
+                <div class="step"> <!-- Start the second step -->
+
+                    <span class="step-number">02</span> <!-- Display step number two -->
+
+                    <h3>Understand the risk</h3> <!-- Display the second step title -->
+
+                    <p>Get a clear verdict and explained warning signs.</p> <!-- Explain the analysis results -->
+
+                </div> <!-- End the second step -->
+
+
+                <div class="step"> <!-- Start the third step -->
+
+                    <span class="step-number">03</span> <!-- Display step number three -->
+
+                    <h3>Build better instincts</h3> <!-- Display the third step title -->
+
+                    <p>Practise with lessons tailored to your progress.</p> <!-- Explain adaptive training -->
+
+                </div> <!-- End the third step -->
+
+            </div> <!-- End the steps grid -->
+
+        </section> <!-- End the How it works section -->
+
+        <section id="about" class="about-section"> <!-- Create the About the Project section -->
+
+            <div class="about-content"> <!-- Arrange the content in two columns -->
+
+                <div class="about-left"> <!-- Start the left column -->
+
+                    <span class="about-label">BUILT TO MAKE CYBERSECURITY HUMAN</span>
+                    <!-- Display the introductory label -->
+
+                    <h2>Better habits. A safer digital life.</h2> <!-- Display the heading from Figma -->
+
+                    <p>PhishMirror is a university software engineering group project bringing email detection and
+                        hands-on awareness training together.</p> <!-- Explain the project -->
+
+                </div> <!-- End the left column -->
+
+                <div class="about-right"> <!-- Start the right column -->
+
+                    <p><span class="check-icon">✓</span> Explainable results, not just a risk score</p>
+                    <!-- Highlight understandable results -->
+
+                    <p><span class="check-icon">✓</span> Safe practice with realistic scenarios</p>
+                    <!-- Highlight phishing simulation -->
+
+                    <p><span class="check-icon">✓</span> Continuous learning at your own pace</p>
+                    <!-- Highlight adaptive learning -->
+
+                </div> <!-- End the right column -->
+
+            </div> <!-- End the two-column container -->
+
+        </section> <!-- End the About the Project section -->
+
+        <section class="cta-section"> <!-- Create the final call-to-action panel -->
+
+            <div class="cta-content"> <!-- Group the heading and description -->
+
+                <h2>Make your next click a confident one.</h2> <!-- Display the heading from Figma -->
+
+                <p>Create your account and start building your phishing awareness.</p> <!-- Explain the next step -->
+
+            </div> <!-- End the text container -->
+
+            <a href="{{ url_for('register_page') }}" class="cta-button">Get Started</a>
+            <!-- Link to the registration page -->
+
+        </section> <!-- End the call-to-action panel -->
+
+    </main> <!-- End the main content of the website -->
+
+    <footer class="site-footer"> <!-- Start the website footer -->
+
+        <div class="footer-top"> <!-- Create the top row of the footer -->
+
+            <div class="footer-brand"> <!-- Group the logo and website name -->
+                <span class="footer-logo">✓</span> <!-- Display the blue shield-style logo placeholder -->
+                <span>PhishMirror</span> <!-- Display the website name -->
+            </div> <!-- End the brand container -->
+
+            <p>A Cybersecurity Group Project UWL </p> <!-- Display the project description -->
+
+        </div> <!-- End the top row -->
+
+        <div class="footer-bottom"> <!-- Create the bottom row of the footer -->
+
+            <p>© 2026 PhishMirror. Learn. Detect. Protect.</p> <!-- Display the copyright information -->
+
+            <nav class="footer-links" aria-label="Footer navigation"> <!-- Group the footer navigation links -->
+                <a href="#" onclick="return false;">Privacy</a> <!-- Placeholder -->
+                <a href="#" onclick="return false;">Terms</a> <!-- Placeholder -->
+                <a href="#" onclick="return false;">Contact</a> <!-- Placeholder -->
+            </nav> <!-- End the footer navigation -->
+
+        </div> <!-- End the bottom row -->
+
+    </footer> <!-- End the website footer -->
+
+</body> <!-- End the visible webpage content -->

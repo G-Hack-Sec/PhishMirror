@@ -1,0 +1,769 @@
+/* EMAIL ANALYSER PAGE */
+
+.analyser-heading {
+    margin-bottom: 26px;
+    /* Separate the heading from the form */
+}
+
+.analyser-heading h1 {
+    color: #F8FAFC;
+    /* Display the heading in white */
+    font-size: 32px;
+    /* Match the Figma heading size */
+    margin: 0 0 12px;
+    /* Add space below the heading */
+}
+
+.analyser-heading p {
+    color: #94A3B8;
+    /* Use muted description text */
+    font-size: 15px;
+    /* Set the description size */
+    margin: 0;
+    /* Remove default paragraph margins */
+}
+
+/* TWO-COLUMN LAYOUT */
+.analyser-top-grid {
+    display: grid;
+    /* Create the two-column layout */
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    /* Keep the email form wider */
+    gap: 22px;
+    /* Separate the two columns */
+    align-items: start;
+    /* Align both columns at the top */
+}
+
+
+.analyser-input-card,
+.analyser-guidance-card {
+    background-color: #142035;
+    /* Match the dashboard card background */
+    border: 1px solid #263750;
+    /* Add a subtle border */
+    border-radius: 12px;
+    /* Round the corners */
+    padding: 26px;
+    /* Add internal spacing */
+    min-width: 0;
+    /* Prevent grid overflow */
+}
+
+/* INPUT METHOD TABS */
+
+.analyser-tabs {
+    display: grid;
+    /* Arrange tabs evenly */
+    grid-template-columns: 1fr 1fr;
+    /* Create two equal-width tabs */
+    gap: 5px;
+    /* Add a small gap */
+    padding: 5px;
+    /* Add spacing around the tabs */
+    background-color: #0B1120;
+    /* Apply the dark tab background */
+    border-radius: 9px;
+    /* Round the tab container */
+    margin-bottom: 22px;
+    /* Separate tabs from the form */
+}
+
+.analyser-tab {
+    padding: 12px;
+    /* Add clickable spacing */
+    background: transparent;
+    /* Keep inactive tabs dark */
+    border: none;
+    /* Remove default borders */
+    border-radius: 6px;
+    /* Round individual tabs */
+    color: #94A3B8;
+    /* Use muted inactive text */
+    font-size: 14px;
+    /* Set tab text size */
+    font-weight: 600;
+    /* Make labels prominent */
+    cursor: pointer;
+    /* Show clickable cursor */
+}
+
+.analyser-tab.active {
+    background-color: #1D3B63;
+    /* Highlight the selected tab */
+    color: #F8FAFC;
+    /* Display active text in white */
+}
+
+/* EMAIL INPUT FIELDS */
+
+.analyser-form-field {
+    display: flex;
+    /* Enable vertical field layout */
+    flex-direction: column;
+    /* Stack label above input */
+    gap: 10px;
+    /* Separate label and input */
+    margin-bottom: 18px;
+    /* Separate form fields */
+}
+
+.analyser-form-field label {
+    color: #F8FAFC;
+    /* Display field labels in white */
+    font-size: 13px;
+    /* Set label size */
+    font-weight: 500;
+    /* Use medium-weight labels */
+}
+
+.analyser-form-field input,
+.analyser-form-field textarea {
+    width: 100%;
+    /* Fill the form width */
+    padding: 16px;
+    /* Add internal spacing */
+    background-color: #0B1120;
+    /* Apply dark input background */
+    border: 1px solid #263750;
+    /* Add subtle input borders */
+    border-radius: 8px;
+    /* Round input corners */
+    color: #F8FAFC;
+    /* Display typed text in white */
+    font-family: inherit;
+    /* Match the website font */
+    font-size: 14px;
+    /* Set input text size */
+    outline: none;
+    /* Use custom focus styling */
+}
+
+.analyser-form-field input::placeholder,
+.analyser-form-field textarea::placeholder {
+    color: #94A3B8;
+    /* Use muted placeholder text */
+}
+
+.analyser-form-field input:focus,
+.analyser-form-field textarea:focus {
+    border-color: #3B82F6;
+    /* Highlight focused inputs */
+}
+
+.analyser-form-field textarea {
+    min-height: 195px;
+    /* Match the Figma email body height */
+    resize: vertical;
+    /* Allow vertical resizing */
+    line-height: 1.6;
+    /* Improve email readability */
+}
+
+/* FORM ACTIONS */
+
+.analyser-form-actions {
+    display: flex;
+    /* Arrange buttons horizontally */
+    align-items: center;
+    /* Centre controls vertically */
+    flex-wrap: wrap;
+    /* Allow wrapping on smaller screens */
+    gap: 14px;
+    /* Separate buttons and status */
+    margin-top: 20px;
+    /* Add spacing above actions */
+}
+
+.analyser-form-actions .dashboard-primary-button {
+    min-width: 190px;
+    /* Match the Figma primary button width */
+}
+
+.analyser-clear-button {
+    padding: 13px 26px;
+    /* Add button spacing */
+    background: transparent;
+    /* Use an outlined button */
+    border: 1px solid #263750;
+    /* Add a subtle border */
+    border-radius: 8px;
+    /* Round button corners */
+    color: #F8FAFC;
+    /* Display button text in white */
+    font-size: 14px;
+    /* Set button text size */
+    cursor: pointer;
+    /* Show clickable cursor */
+}
+
+.analyser-clear-button:hover {
+    border-color: #3B82F6;
+    /* Highlight the button on hover */
+}
+
+#analyser-form-status {
+    color: #94A3B8;
+    /* Use muted status text */
+    font-size: 12px;
+    /* Keep status text compact */
+}
+
+/* RIGHT-HAND GUIDANCE */
+
+.analyser-guidance {
+    display: flex;
+    /* Enable vertical card layout */
+    flex-direction: column;
+    /* Stack the guidance cards */
+    gap: 22px;
+    /* Separate the guidance cards */
+}
+
+.analyser-guidance-card h2 {
+    color: #F8FAFC;
+    /* Display headings in white */
+    font-size: 20px;
+    /* Match the Figma heading size */
+    margin: 18px 0;
+    /* Add heading spacing */
+}
+
+.analyser-guidance-card p {
+    color: #94A3B8;
+    /* Use muted guidance text */
+    font-size: 14px;
+    /* Set the paragraph size */
+    line-height: 1.6;
+    /* Improve readability */
+}
+
+.guidance-icon {
+    color: #3B82F6;
+    /* Apply the blue upload icon */
+    font-size: 30px;
+    /* Make the icon prominent */
+}
+
+.analyser-dropzone {
+    display: flex;
+    /* Enable vertical dropzone layout */
+    flex-direction: column;
+    /* Stack the upload content */
+    align-items: center;
+    /* Centre the content horizontally */
+    justify-content: center;
+    /* Centre the content vertically */
+    gap: 14px;
+    /* Separate the content */
+    min-height: 150px;
+    /* Match the Figma upload area */
+    margin-top: 20px;
+    /* Separate it from the description */
+    background-color: #0B1120;
+    /* Apply the dark upload background */
+    border: 1px dashed #37577B;
+    /* Add the dashed upload border */
+    border-radius: 8px;
+    /* Round the dropzone corners */
+    color: #F8FAFC;
+    /* Display text in white */
+    cursor: pointer;
+    /* Show clickable cursor */
+}
+
+.analyser-dropzone span {
+    color: #94A3B8;
+    /* Use muted upload icon colour */
+    font-size: 28px;
+    /* Set the upload icon size */
+}
+
+.analyser-dropzone strong {
+    font-size: 14px;
+    /* Set the upload label size */
+    font-weight: 500;
+    /* Use medium-weight text */
+}
+
+.analyser-dropzone small {
+    color: #94A3B8;
+    /* Use muted file guidance text */
+    font-size: 12px;
+    /* Keep the guidance compact */
+}
+
+/* PRIVACY CARD */
+
+.privacy-card h2 {
+    font-size: 15px;
+    /* Use a smaller privacy heading */
+    margin: 0 0 22px;
+    /* Add space below the heading */
+}
+
+.privacy-icon {
+    color: #10B981;
+    /* Apply green security icon colour */
+    margin-right: 8px;
+    /* Separate icon and heading */
+}
+
+.privacy-card p:last-child {
+    margin-top: 22px;
+    /* Separate the final privacy reminder */
+}
+
+/* UPLOAD TAB PANEL */
+
+.analyser-upload-panel {
+    display: flex;
+    /* Enable vertical upload layout */
+    flex-direction: column;
+    /* Stack the upload controls */
+    align-items: flex-start;
+    /* Align controls to the left */
+    gap: 18px;
+    /* Separate upload elements */
+    padding: 20px 0;
+    /* Add vertical spacing */
+}
+
+.analyser-upload-panel label {
+    color: #F8FAFC;
+    /* Display the upload label in white */
+    font-size: 14px;
+    /* Set the label size */
+}
+
+.analyser-upload-panel input {
+    color: #94A3B8;
+    /* Style the file input text */
+    max-width: 100%;
+    /* Prevent horizontal overflow */
+}
+
+.analyser-upload-panel p {
+    color: #94A3B8;
+    /* Use muted guidance text */
+    font-size: 12px;
+    /* Set the guidance size */
+    margin: 0;
+    /* Remove default margins */
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 600px) {
+
+    .analyser-input-card,
+    .analyser-guidance-card {
+        padding: 18px;
+        /* Reduce padding on narrow screens */
+    }
+
+    .analyser-form-actions .dashboard-primary-button {
+        min-width: 0;
+        /* Allow the primary button to shrink */
+    }
+}
+
+
+/* ANALYSIS RESULT SECTION */
+
+.analysis-result-card {
+    background-color: #142035;
+    /* Match the main card background */
+    border: 1px solid #263750;
+    /* Add a subtle border */
+    border-radius: 12px;
+    /* Round the card corners */
+    padding: 30px;
+    /* Add internal spacing */
+    margin-top: 26px;
+    /* Separate results from the email form */
+}
+
+.analysis-result-header {
+    display: flex;
+    /* Position the heading and timestamp horizontally */
+    justify-content: space-between;
+    /* Push the timestamp to the right */
+    align-items: center;
+    /* Centre both elements vertically */
+    gap: 16px;
+    /* Separate heading and timestamp */
+    margin-bottom: 24px;
+    /* Add space above the warning banner */
+}
+
+.analysis-result-header h2 {
+    color: #F8FAFC;
+    /* Display the heading in white */
+    font-size: 22px;
+    /* Set the heading size */
+    margin: 0;
+    /* Remove default margins */
+}
+
+.analysis-result-header span {
+    color: #94A3B8;
+    /* Use muted timestamp text */
+    font-size: 13px;
+    /* Set the timestamp size */
+}
+
+/* PHISHING WARNING BANNER */
+
+.analysis-risk-banner {
+    display: flex;
+    /* Arrange warning details and score horizontally */
+    justify-content: space-between;
+    /* Position the score on the right */
+    align-items: center;
+    /* Align both sections vertically */
+    gap: 24px;
+    /* Separate warning and score */
+    background-color: #35202F;
+    /* Apply the dark red warning background */
+    border-radius: 12px;
+    /* Round the banner corners */
+    padding: 32px;
+    /* Add internal spacing */
+}
+
+.risk-banner-message {
+    display: flex;
+    /* Position icon beside warning text */
+    align-items: flex-start;
+    /* Align the icon with the heading */
+    gap: 22px;
+    /* Separate icon and text */
+}
+
+.risk-warning-icon {
+    color: #FB7185;
+    /* Apply the red warning colour */
+    font-size: 32px;
+    /* Make the warning icon prominent */
+}
+
+.risk-banner-message h3 {
+    color: #FB7185;
+    /* Highlight the phishing verdict */
+    font-size: 26px;
+    /* Set the verdict heading size */
+    margin: 0 0 8px;
+    /* Separate heading and description */
+}
+
+.risk-banner-message p {
+    color: #D6B8C4;
+    /* Use softer text inside the warning banner */
+    font-size: 14px;
+    /* Set the explanation size */
+    line-height: 1.5;
+    /* Improve readability */
+    margin: 0;
+    /* Remove default margins */
+}
+
+.risk-score {
+    display: flex;
+    /* Enable vertical score layout */
+    flex-direction: column;
+    /* Stack score and description */
+    gap: 8px;
+    /* Separate score and description */
+    min-width: 170px;
+    /* Reserve space for the score */
+}
+
+.risk-score strong {
+    color: #FB7185;
+    /* Display the score in red */
+    font-size: 36px;
+    /* Make the risk score prominent */
+    white-space: nowrap;
+    /* Keep the score on one line */
+}
+
+.risk-score span {
+    color: #D6B8C4;
+    /* Use muted score description text */
+    font-size: 13px;
+    /* Set the description size */
+}
+
+/* PHISHING INDICATORS */
+
+.analysis-indicators {
+    display: grid;
+    /* Arrange warning indicators in a grid */
+    grid-template-columns: repeat(3, 1fr);
+    /* Create three equal-width cards */
+    gap: 20px;
+    /* Separate the indicator cards */
+    margin-top: 22px;
+    /* Add space below the warning banner */
+}
+
+.analysis-indicator {
+    background-color: #0B1120;
+    /* Apply the dark indicator background */
+    border-radius: 10px;
+    /* Round the indicator corners */
+    padding: 24px;
+    /* Add internal spacing */
+}
+
+.indicator-warning-icon {
+    color: #FBBF24;
+    /* Use yellow warning icons */
+    font-size: 25px;
+    /* Set the icon size */
+}
+
+.analysis-indicator h3 {
+    color: #F8FAFC;
+    /* Display indicator headings in white */
+    font-size: 16px;
+    /* Set the heading size */
+    margin: 16px 0 12px;
+    /* Add spacing around headings */
+}
+
+.analysis-indicator p {
+    color: #94A3B8;
+    /* Use muted explanation text */
+    font-size: 14px;
+    /* Set the paragraph size */
+    line-height: 1.6;
+    /* Improve readability */
+    margin: 0;
+    /* Remove default margins */
+}
+
+/* RECOMMENDED ACTION */
+
+.analysis-recommendation {
+    display: flex;
+    /* Position icon beside recommendation */
+    align-items: center;
+    /* Centre both vertically */
+    gap: 16px;
+    /* Separate icon and text */
+    margin-top: 24px;
+    /* Add space above recommendation */
+}
+
+.recommendation-icon {
+    color: #10B981;
+    /* Use green for safety advice */
+    font-size: 25px;
+    /* Set the icon size */
+}
+
+.analysis-recommendation p {
+    color: #94A3B8;
+    /* Use muted recommendation text */
+    font-size: 14px;
+    /* Set the text size */
+    line-height: 1.6;
+    /* Improve readability */
+    margin: 0;
+    /* Remove default margins */
+}
+
+/* RISK CATEGORY LEGEND */
+
+.analysis-risk-legend {
+    display: flex;
+    /* Arrange risk categories horizontally */
+    flex-wrap: wrap;
+    /* Allow wrapping on smaller screens */
+    align-items: center;
+    /* Centre the labels vertically */
+    gap: 50px;
+    /* Separate the risk categories */
+    margin-top: 24px;
+    /* Add space above the legend */
+}
+
+.analysis-risk-legend span {
+    font-size: 13px;
+    /* Set the category text size */
+}
+
+.legend-safe {
+    color: #10B981;
+    /* Green for low risk */
+}
+
+.legend-suspicious {
+    color: #FBBF24;
+    /* Yellow for suspicious emails */
+}
+
+.legend-phishing {
+    color: #FB7185;
+    /* Red for phishing emails */
+}
+
+/* TRAINING RECOMMENDATION */
+
+.analysis-learning-card {
+    display: flex;
+    /* Arrange lesson details and button horizontally */
+    justify-content: space-between;
+    /* Push the button to the right */
+    align-items: center;
+    /* Centre both vertically */
+    gap: 24px;
+    /* Separate content and button */
+    background-color: #172F56;
+    /* Apply the blue recommendation background */
+    border-radius: 12px;
+    /* Round the card corners */
+    padding: 30px;
+    /* Add internal spacing */
+    margin-top: 30px;
+    /* Separate from the analysis result */
+}
+
+.learning-card-content {
+    display: flex;
+    /* Position icon beside lesson details */
+    align-items: center;
+    /* Align both vertically */
+    gap: 24px;
+    /* Separate icon and text */
+}
+
+.learning-card-icon {
+    color: #93C5FD;
+    /* Apply the light blue icon colour */
+    font-size: 32px;
+    /* Set the learning icon size */
+}
+
+.learning-card-content h2 {
+    color: #F8FAFC;
+    /* Display the lesson heading in white */
+    font-size: 20px;
+    /* Set the heading size */
+    margin: 0 0 10px;
+    /* Add space below the heading */
+}
+
+.learning-card-content p {
+    color: #94A3B8;
+    /* Use muted lesson description text */
+    font-size: 14px;
+    /* Set the description size */
+    margin: 0;
+    /* Remove default margins */
+}
+
+.analysis-learning-card .dashboard-primary-button {
+    min-width: 190px;
+    /* Match the Figma lesson button width */
+}
+
+/* RESPONSIVE RESULTS */
+
+@media (max-width: 900px) {
+    .analysis-indicators {
+        grid-template-columns: 1fr;
+        /* Stack warning indicators vertically */
+    }
+
+    .analysis-risk-banner {
+        flex-direction: column;
+        /* Stack warning details and score */
+        align-items: flex-start;
+        /* Align content to the left */
+    }
+
+    .analysis-learning-card {
+        flex-direction: column;
+        /* Stack lesson details and button */
+        align-items: stretch;
+        /* Allow the button to fill the width */
+    }
+}
+
+@media (max-width: 600px) {
+    .analysis-result-card {
+        padding: 18px;
+        /* Reduce padding on narrow screens */
+    }
+
+    .analysis-risk-banner {
+        padding: 20px;
+        /* Reduce warning banner padding */
+    }
+
+    .analysis-result-header {
+        flex-wrap: wrap;
+        /* Allow the heading and timestamp to wrap */
+    }
+}
+
+/* EMAIL ANALYSER WIDTH ADJUSTMENTS */
+
+.dashboard-content {
+    width: 100%;
+    /* Use the available main content area */
+    max-width: 1280px;
+    /* Keep the analyser content compact */
+    margin: 0 auto;
+    /* Centre the content */
+    padding: 42px 32px 60px;
+    /* Match the Figma page spacing */
+}
+
+.analysis-result-card {
+    width: 100%;
+    /* Match the width of the analyser content */
+}
+
+.analysis-indicators {
+    gap: 18px;
+    /* Keep the three indicator cards close together */
+}
+
+.analysis-learning-card {
+    width: 100%;
+    /* Align the lesson card with the result card */
+}
+
+
+/* KEEP EMAIL INPUT AND GUIDANCE SIDE BY SIDE */
+
+.analyser-input-card,
+.analyser-guidance {
+    min-width: 0;
+    /* Prevent either column from overflowing */
+}
+
+@media (max-width: 800px) {
+    .analyser-top-grid {
+        grid-template-columns: 1fr;
+        /* Stack columns only on narrow screens */
+    }
+}
+
+.analyser-tab[aria-selected="true"] {
+    background: #203f69;
+    /* Highlight the selected tab */
+    color: #ffffff;
+    /* Use white text */
+}
+
+.analyser-tab[aria-selected="false"] {
+    background: transparent;
+    /* Remove inactive tab highlight */
+    color: #91a9c8;
+    /* Use muted text */
+}

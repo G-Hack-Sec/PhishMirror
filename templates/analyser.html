@@ -1,0 +1,302 @@
+<!DOCTYPE html> <!-- Declare HTML5 -->
+<html lang="en"> <!-- Set the page language -->
+
+<head>
+    <meta charset="UTF-8"> <!-- Support standard characters -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Support responsive layouts -->
+    <title>Email Analyser | PhishMirror</title> <!-- Browser tab title -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <!-- Load shared dashboard styling through Flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/analyser.css') }}">
+    <!-- Load analyser-specific styling through Flask -->
+    <meta name="csrf-token" content="{{ csrf_token() }}"> <!-- CSRF token for JavaScript -->
+</head>
+
+<body class="dashboard-page"> <!-- Reuse the dashboard theme -->
+
+    <div class="dashboard-layout"> <!-- Main page layout -->
+
+        <aside class="dashboard-sidebar"> <!-- Left navigation sidebar -->
+
+            <a href="{{ url_for('home') }}" class="sidebar-brand"> <!-- Website branding -->
+                <span class="sidebar-brand-icon">✓</span> <!-- Brand icon -->
+                <span>PhishMirror</span> <!-- Website name -->
+            </a>
+
+            <nav class="sidebar-navigation" aria-label="Workspace navigation"> <!-- Sidebar navigation -->
+
+                <p class="sidebar-label">WORKSPACE</p> <!-- Navigation heading -->
+
+                <a href="{{ url_for('dashboard_page') }}" class="sidebar-link"> <!-- Open Dashboard through Flask -->
+                    <span class="sidebar-icon">▦</span> <!-- Dashboard icon -->
+                    <span>Dashboard</span> <!-- Dashboard label -->
+                </a>
+                <a href="{{ url_for('analyser_page') }}" class="sidebar-link active" aria-current="page">
+                    <!-- Highlight Email Analyser -->
+                    <span class="sidebar-icon">▣</span> <!-- Analyser icon -->
+                    <span>Email Analyser</span> <!-- Analyser label -->
+                </a>
+                <a href="{{ url_for('history_page') }}" class="sidebar-link"> <!-- Open Analysis History -->
+                    <span class="sidebar-icon">◷</span> <!-- History icon -->
+                    <span>Analysis History</span> <!-- History label -->
+                </a>
+                <a href="{{ url_for('simulation_page') }}" class="sidebar-link"> <!-- Open Phishing Simulation -->
+                    <span class="sidebar-icon">◎</span> <!-- Simulation icon -->
+                    <span>Phishing Simulation</span> <!-- Simulation label -->
+                </a>
+                <a href="{{ url_for('training_page') }}" class="sidebar-link"> <!-- Open Training Progress -->
+                    <span class="sidebar-icon">▤</span> <!-- Training icon -->
+                    <span>Training Progress</span> <!-- Training label -->
+                </a>
+            </nav><!-- End of Nav Bar-->
+
+            <div class="sidebar-bottom"> <!-- Lower sidebar section -->
+
+                <div class="sidebar-tip-card"> <!-- Learning reminder -->
+                    <span class="sidebar-tip-icon">⬡</span>
+                    <h3>Stay one step ahead</h3>
+                    <p>A little practice goes a long way.</p>
+                    <a href="{{ url_for('training_page') }}">Continue learning →</a>
+                </div>
+
+                <div class="sidebar-user"> <!-- Demo account details -->
+                    <strong>{{ username }}</strong>
+                    <span>Student account</span>
+                </div>
+
+                <a href="#" class="sidebar-logout" id="logout-btn"> <!-- Handled by main.js -->
+                    <span>⇥</span>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+
+        </aside> <!-- End sidebar -->
+
+        <main class="dashboard-main"> <!-- Main content -->
+
+            <header class="dashboard-topbar"> <!-- Top navigation -->
+
+                <div class="dashboard-breadcrumb"> <!-- Breadcrumb -->
+                    <span>Workspace</span>
+                    <span class="breadcrumb-divider"></span>
+                    <strong>Email Analyser</strong>
+                </div>
+
+                <div class="dashboard-top-actions"> <!-- Top-right controls -->
+                    <span class="workspace-badge">{{ username }}</span> <!-- Display logged-in username -->
+                    <button type="button" class="top-icon-button" aria-label="Help">?</button>
+                    <button type="button" class="top-icon-button" aria-label="Notifications">♧</button>
+                </div>
+
+            </header>
+
+            <div class="dashboard-content"> <!-- Main page content -->
+
+                <section class="analyser-heading"> <!-- Page introduction -->
+                    <h1>Email Analyser</h1>
+                    <p>Look closer. Understand the risk before you click.</p>
+                </section>
+
+                <section class="analyser-top-grid"> <!-- Two-column analyser layout -->
+
+                    <article class="analyser-input-card"> <!-- Email input card -->
+
+                        <div class="analyser-tabs" role="tablist" aria-label="Email input method"> <!-- Input tabs -->
+
+                            <button type="button" id="paste-tab" class="analyser-tab active" role="tab"
+                                aria-selected="true" aria-controls="paste-panel">
+                                ▣ &nbsp; Paste Email Text
+                            </button> <!-- Paste text tab -->
+
+                            <button type="button" id="upload-tab" class="analyser-tab" role="tab" aria-selected="false"
+                                aria-controls="upload-panel">
+                                ⇧ &nbsp; Upload Email
+                            </button> <!-- Upload email tab -->
+
+                        </div>
+
+                        <div id="paste-panel" role="tabpanel" aria-labelledby="paste-tab"> <!-- Paste input panel -->
+
+                            <form id="email-analysis-form"> <!-- Email analysis form -->
+
+                                <div class="analyser-form-field"> <!-- Sender field -->
+                                    <label for="email-sender">Sender email address</label>
+                                    <input type="email" id="email-sender" value="support@secure-account-mail.com">
+                                </div>
+
+                                <div class="analyser-form-field"> <!-- Subject field -->
+                                    <label for="email-subject">Subject</label>
+                                    <input type="text" id="email-subject" value="Your account needs verification">
+                                </div>
+
+                                <div class="analyser-form-field">
+                                    <label for="email-body">Email body</label>
+                                    <textarea id="email-body" rows="9">Dear user,
+
+We detected unusual activity on your account. Verify your password within 24 hours to avoid account suspension.
+
+Verify now: https://secure-account-mail.com/verify
+
+Account Security Team</textarea>
+                                </div>
+
+                                <div class="analyser-form-actions"> <!-- Form buttons -->
+                                    <button type="submit" class="dashboard-primary-button">Analyse Email</button>
+                                    <button type="button" id="clear-email-button"
+                                        class="analyser-clear-button">Clear</button>
+                                    <span id="analyser-form-status" role="status" aria-live="polite">Sample email
+                                        available</span>
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                        <div id="upload-panel" role="tabpanel" aria-labelledby="upload-tab" hidden>
+                            <!-- File upload panel -->
+
+                            <div class="analyser-upload-panel">
+                                <label for="email-file">Upload an original .eml email file</label>
+                                <input type="file" id="email-file" accept=".eml,message/rfc822">
+                                <p>Maximum file size: 10 MB</p>
+                                <button type="button" id="analyse-upload-button"
+                                    class="dashboard-primary-button">Analyse Uploaded Email</button>
+                                <p id="upload-status" role="status" aria-live="polite"></p>
+                            </div>
+
+                        </div>
+
+                    </article> <!-- End input card -->
+
+                    <aside class="analyser-guidance"> <!-- Right-hand guidance column -->
+
+                        <article class="analyser-guidance-card"> <!-- File upload guidance -->
+                            <span class="guidance-icon">⇧</span>
+                            <h2>Prefer a file?</h2>
+                            <p>Upload the original email to include its headers and sender information.</p>
+
+                            <label for="email-file" class="analyser-dropzone"> <!-- File selection area -->
+                                <span>⇧</span>
+                                <strong>Choose your .eml file</strong>
+                                <small>Browse files · Max 10 MB</small>
+                            </label>
+                        </article>
+
+                        <article class="analyser-guidance-card privacy-card"> <!-- Privacy reminder -->
+                            <h2><span class="privacy-icon">⬡</span> A quick privacy check</h2>
+                            <p>Remove passwords, personal details and confidential information before submitting an
+                                email.</p>
+                            <p>Analysis supports your judgement. No detector can guarantee an email is safe.</p>
+                        </article>
+
+                    </aside> <!-- End guidance column -->
+
+                </section> <!-- End analyser input section -->
+
+
+                <section class="analysis-result-card" id="analysis-result" hidden> <!-- Hide results until analysis -->
+
+                    <div class="analysis-result-header"> <!-- Arrange the title and result timestamp -->
+                        <h2>Analysis result</h2> <!-- Display the section heading -->
+                        <span id="analysis-timestamp">Awaiting analysis</span> <!-- Display analysis time -->
+                    </div>
+
+                    <div class="analysis-risk-banner"> <!-- Display the phishing warning banner -->
+
+                        <div class="risk-banner-message"> <!-- Group the warning icon and explanation -->
+                            <span class="risk-warning-icon">⚠</span> <!-- Display the warning icon -->
+
+                            <div>
+                                <h3 id="analysis-verdict">Awaiting analysis</h3> <!-- Display actual verdict -->
+                                <p id="analysis-description">Submit an email to check for suspicious indicators.</p>
+                                <!-- Display detection summary -->
+                                <!-- Explain the risk -->
+                            </div>
+                        </div>
+
+                        <div class="risk-score"> <!-- Display scoring availability -->
+                            <strong id="analysis-score">N/A</strong> <!-- No calculated score available yet -->
+                            <span id="analysis-score-label">Risk score not yet available</span>
+                            <!-- Explain missing score -->
+                        </div>
+
+                    </div> <!-- End the phishing warning banner -->
+
+                    <div class="analysis-indicators"> <!-- Create the three warning indicator cards -->
+
+                        <article class="analysis-indicator"> <!-- First phishing indicator -->
+                            <span class="indicator-warning-icon">⚠</span> <!-- Display the warning icon -->
+                            <!-- First indicator: suspicious keywords -->
+                            <h3>Suspicious Keywords</h3>
+                            <p id="analysis-keywords">Awaiting analysis</p>
+
+                        </article>
+
+                        <article class="analysis-indicator"> <!-- Second phishing indicator -->
+                            <span class="indicator-warning-icon">⚠</span> <!-- Display the warning icon -->
+                            <!-- Second indicator: suspicious URLs -->
+                            <h3>Suspicious URLs</h3>
+                            <p id="analysis-urls">Awaiting analysis</p>
+
+                        </article>
+
+                        <article class="analysis-indicator"> <!-- Third phishing indicator -->
+                            <span class="indicator-warning-icon">⚠</span> <!-- Display the warning icon -->
+                            <!-- Third indicator: misleading links -->
+                            <h3>Misleading Links</h3>
+                            <p id="analysis-links">Awaiting analysis</p>
+                        </article>
+
+                    </div> <!-- End the warning indicator cards -->
+
+                    <div class="analysis-recommendation"> <!-- Display recommended action -->
+                        <span class="recommendation-icon">⬡</span> <!-- Display the security icon -->
+                        <p id="analysis-advice">Analyse an email to receive security advice.</p>
+                        <!-- Display recommended action -->
+                    </div>
+
+                    <div class="analysis-risk-legend"> <!-- Explain the three risk categories -->
+
+                        <span class="legend-safe">● &nbsp; Safe · low risk</span> <!-- Display the low-risk category -->
+
+                        <span class="legend-suspicious">● &nbsp; Suspicious · review carefully</span>
+                        <!-- Display the medium-risk category -->
+
+                        <span class="legend-phishing">● &nbsp; Phishing · avoid and report</span>
+                        <!-- Display the high-risk category -->
+
+                    </div> <!-- End the risk legend -->
+
+                </section> <!-- End the analysis result section -->
+
+                <section class="analysis-learning-card"> <!-- Start the training recommendation -->
+
+                    <div class="learning-card-content"> <!-- Group the learning icon and description -->
+                        <span class="learning-card-icon">▣</span> <!-- Display the learning icon -->
+
+                        <div>
+                            <h2>Turn this warning into a learning moment.</h2> <!-- Display the learning heading -->
+                            <p>Recommended lesson: Spotting deceptive links · 6 minutes</p>
+                            <!-- Display the recommended lesson -->
+                        </div>
+                    </div>
+
+                    <a href="{{ url_for('training_page') }}" class="dashboard-primary-button">Start Lesson</a>
+                    <!-- Open Flask training page -->
+                    <!-- Link to the future training page -->
+
+                </section> <!-- End the training recommendation -->
+
+
+            </div> <!-- End dashboard content -->
+
+        </main> <!-- End main content -->
+
+    </div> <!-- End dashboard layout -->
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/analyser.js') }}" defer></script>
+    <!-- Load analyser JavaScript through Flask -->
+</body>
+
+</html>

@@ -1,0 +1,1050 @@
+/* Apply consistent sizing to all HTML elements */
+* {
+    box-sizing: border-box;
+    /* Include padding and borders in element dimensions */
+}
+
+/* Style the entire webpage */
+body {
+    margin: 0;
+    /* Remove the browser's default white margin */
+    background-color: #0B1120;
+    /* Apply the dark cybersecurity background */
+    color: #F8FAFC;
+    /* Set the default text colour to white */
+    font-family: Arial, sans-serif;
+    /* Use a clean, readable font */
+}
+
+/* Style the main page content */
+main {
+    padding: 20px 50px;
+    /* Add space around the main content */
+}
+
+/* Style the main heading */
+main h1 {
+    font-size: 40px;
+    /* Make the heading larger */
+    color: #F8FAFC;
+    /* Set the heading colour to white */
+}
+
+/* Style the website slogan */
+main p {
+    font-size: 20px;
+    /* Increase the slogan text size */
+    color: #94A3B8;
+    /* Apply a softer grey colour */
+}
+
+.navbar {
+    display: flex;
+    /* Arrange the three navigation sections horizontally */
+    justify-content: space-between;
+    /* Separate the logo, links and buttons */
+    align-items: center;
+    /* Centre all navigation items vertically */
+    padding: 16px 60px;
+    /* Add spacing around the navigation bar */
+    background-color: #111C30;
+    /* Apply the Figma navigation background */
+    gap: 20px;
+    /* Maintain spacing between navigation sections */
+}
+
+.logo {
+    display: flex;
+    /* Place the icon and name side by side */
+    align-items: center;
+    /* Align the icon with the text */
+    gap: 10px;
+    /* Add spacing between icon and name */
+    font-size: 20px;
+    /* Set the website name size */
+    font-weight: bold;
+    /* Make the website name bold */
+    color: #F8FAFC;
+    /* Set the logo text to white */
+}
+
+.logo-image {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.logo-icon {
+    display: flex;
+    /* Enable centring inside the icon */
+    align-items: center;
+    /* Centre the symbol vertically */
+    justify-content: center;
+    /* Centre the symbol horizontally */
+    width: 28px;
+    /* Set the icon width */
+    height: 28px;
+    /* Set the icon height */
+    background-color: #3B82F6;
+    /* Apply the blue icon background */
+    border-radius: 8px;
+    /* Round the icon corners */
+    color: #FFFFFF;
+    /* Make the symbol white */
+    font-size: 16px;
+    /* Set the symbol size */
+}
+
+.nav-links {
+    display: flex;
+    /* Arrange centre links horizontally */
+    align-items: center;
+    /* Align the links vertically */
+    gap: 35px;
+    /* Add spacing between the links */
+}
+
+.nav-links a {
+    color: #94A3B8;
+    /* Apply muted text from the Figma design */
+    text-decoration: none;
+    /* Remove the default link underline */
+    font-size: 14px;
+    /* Set the navigation text size */
+}
+
+.nav-links a:hover {
+    color: #F8FAFC;
+    /* Make the link white when hovered */
+}
+
+.nav-actions {
+    display: flex;
+    /* Place Login and Get Started side by side */
+    align-items: center;
+    /* Align both buttons vertically */
+    gap: 10px;
+    /* Add spacing between the buttons */
+}
+
+.login-button {
+    color: #F8FAFC;
+    /* Set the Login text colour */
+    text-decoration: none;
+    /* Remove the link underline */
+    padding: 10px 20px;
+    /* Add space inside the button */
+    border: 1px solid #26354A;
+    /* Add the subtle outline from Figma */
+    border-radius: 7px;
+    /* Round the button corners */
+}
+
+
+.nav-button {
+    color: #FFFFFF;
+    /* Set the Get Started text colour */
+    text-decoration: none;
+    /* Remove the link underline */
+    background-color: #3B82F6;
+    /* Apply the blue button background */
+    padding: 11px 22px;
+    /* Add spacing inside the button */
+    border-radius: 7px;
+    /* Round the button corners */
+}
+
+.login-button:hover,
+.login-button:focus-visible {
+    background-color: #1D3354;
+    border-color: #3B82F6;
+    color: #FFFFFF;
+}
+
+.login-button:active {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+
+
+/* Get Started button hover effect */
+.nav-button:hover,
+.nav-button:focus-visible {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+
+.nav-button:active {
+    background-color: #1D4ED8;
+    color: #FFFFFF;
+}
+
+.hero {
+    display: grid;
+    /* Use a grid for the two-column layout */
+    grid-template-columns: 1fr 1fr;
+    /* Create two equal-width columns */
+    align-items: center;
+    /* Align both columns vertically */
+    gap: 45px;
+    /* Add space between the columns */
+    max-width: 1200px;
+    /* Limit the overall content width */
+    min-height: auto;
+    /* Remove the previous minimum height */
+    margin: 0 auto;
+    /* Centre the entire hero section */
+    padding: 35px 0 45px;
+    /* Add spacing above and below */
+    text-align: left;
+    /* Align the text to the left */
+}
+
+.hero-content {
+    display: flex;
+    /* Enable flexible layout */
+    flex-direction: column;
+    /* Stack content vertically */
+    align-items: flex-start;
+    /* Align content to the left */
+    gap: 18px;
+    /* Add spacing between elements */
+}
+
+.hero-label {
+    color: #3B82F6;
+    /* Apply the blue accent colour */
+    font-size: 12px;
+    /* Make the introductory label small */
+    font-weight: bold;
+    /* Make the label stand out */
+    letter-spacing: 1px;
+    /* Add spacing between letters */
+}
+
+.hero h1 {
+    font-size: 56px;
+    /* Match the large Figma heading */
+    line-height: 1.1;
+    /* Reduce spacing between heading lines */
+    color: #F8FAFC;
+    /* Set the heading colour to white */
+    margin: 0;
+    /* Remove default heading margins */
+}
+
+.hero-content>p {
+    font-size: 17px;
+    /* Set the description text size */
+    color: #94A3B8;
+    /* Apply the muted text colour */
+    line-height: 1.6;
+    /* Improve readability */
+    margin: 0;
+    /* Remove default paragraph margins */
+}
+
+.hero-content .hero-note {
+    font-size: 13px;
+    /* Make the reassurance text smaller */
+    color: #94A3B8;
+    /* Use muted grey text */
+}
+
+
+.hero-demo {
+    background-color: #131F33;
+    /* Apply the dark panel background */
+    border: 1px solid #26354A;
+    /* Add a subtle border */
+    border-radius: 10px;
+    /* Round the panel corners */
+    padding: 24px;
+    /* Add space inside the panel */
+    min-height: 320px;
+    /* Maintain a suitable panel height */
+}
+
+.demo-header {
+    display: flex;
+    /* Arrange the title and badge horizontally */
+    justify-content: space-between;
+    /* Push the title left and badge right */
+    align-items: center;
+    /* Align both items vertically */
+    padding-bottom: 15px;
+    /* Add spacing below the header */
+    border-bottom: 1px solid #26354A;
+    /* Separate the header from the email */
+    color: #94A3B8;
+    /* Apply muted text */
+    font-size: 12px;
+    /* Keep the header text small */
+}
+
+.demo-badge {
+    background-color: #1D3354;
+    /* Add a subtle blue badge background */
+    color: #3B82F6;
+    /* Set the badge text to blue */
+    padding: 5px 12px;
+    /* Add space inside the badge */
+    border-radius: 20px;
+    /* Create rounded badge corners */
+}
+
+.demo-email {
+    background-color: #0B1120;
+    /* Apply a darker background to the sample email */
+    padding: 18px;
+    /* Add spacing inside the email */
+    border-radius: 8px;
+    /* Round the email container corners */
+    margin-top: 15px;
+    /* Separate the email from the header */
+}
+
+.demo-email h3 {
+    font-size: 16px;
+    /* Set the email subject size */
+    color: #F8FAFC;
+    /* Make the subject white */
+    margin: 0 0 10px;
+    /* Add spacing below the subject */
+}
+
+.demo-email p {
+    font-size: 13px;
+    /* Set the sample email text size */
+    color: #94A3B8;
+    /* Apply muted text */
+    margin: 6px 0;
+    /* Add vertical spacing between paragraphs */
+}
+
+.demo-warning {
+    background-color: #3B1F30;
+    /* Apply a muted red warning background */
+    padding: 16px;
+    /* Add spacing inside the warning */
+    border-radius: 8px;
+    /* Round the warning corners */
+    margin-top: 14px;
+    /* Separate the warning from the email */
+}
+
+.demo-warning h3 {
+    color: #FB7185;
+    /* Highlight the phishing warning in red */
+    font-size: 16px;
+    /* Set the warning heading size */
+    margin: 0 0 5px;
+    /* Add a small gap below the heading */
+}
+
+.demo-warning p {
+    color: #FDA4AF;
+    /* Use lighter red for supporting text */
+    font-size: 12px;
+    /* Keep the supporting text small */
+    margin: 0;
+    /* Remove default paragraph margins */
+}
+
+.demo-indicators {
+    list-style: none;
+    /* Remove the default list bullets */
+    padding: 0;
+    /* Remove default list padding */
+    margin: 18px 0 0;
+    /* Add space above the indicators */
+    color: #94A3B8;
+    /* Apply muted text */
+    font-size: 13px;
+    /* Set the indicator text size */
+}
+
+.demo-indicators li {
+    margin-bottom: 12px;
+    /* Add spacing between warning indicators */
+}
+
+
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+        /* Stack the columns on smaller screens */
+    }
+}
+
+.hero-buttons {
+    display: flex;
+    /* Arrange buttons horizontally */
+    gap: 20px;
+    /* Add space between buttons */
+}
+
+.primary-button {
+    background-color: #3B82F6;
+    /* Set the primary button background */
+    color: #FFFFFF;
+    /* Set the text colour to white */
+    padding: 14px 28px;
+    /* Add spacing inside the button */
+    border-radius: 8px;
+    /* Round the button corners */
+    text-decoration: none;
+    /* Remove the link underline */
+}
+
+.primary-button:hover,
+.primary-button:focus-visible {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+
+.primary-button:active {
+    background-color: #1D4ED8;
+}
+
+.secondary-button {
+    background-color: transparent;
+    /* Keep the background transparent */
+    color: #F8FAFC;
+    /* Set the text colour to white */
+    padding: 14px 28px;
+    /* Add spacing inside the button */
+    border: 1px solid #3B82F6;
+    /* Add a blue border */
+    border-radius: 8px;
+    /* Round the button corners */
+    text-decoration: none;
+    /* Remove the link underline */
+}
+
+.secondary-button:hover,
+.secondary-button:focus-visible {
+    background-color: #1D3354;
+    color: #FFFFFF;
+}
+
+.secondary-button:active {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+
+.features {
+    width: 100%;
+    /* Allow the section to use the available width */
+    max-width: 1520px;
+    /* Match the overall width of the hero section */
+    margin: 0 auto;
+    /* Centre the section horizontally */
+    padding: 20px 0 50px;
+    /* Add spacing above and below the section */
+    box-sizing: border-box;
+    /* Include padding within the total width */
+}
+
+.features h2 {
+    font-size: 32px;
+    /* Set the heading size */
+    color: #F8FAFC;
+    /* Use white text */
+    margin-bottom: 40px;
+    /* Add space below the heading */
+}
+
+.feature-grid {
+    display: grid;
+    /* Arrange the cards in a grid */
+    grid-template-columns: repeat(3, 1fr);
+    /* Create three equal columns */
+    gap: 20px;
+    /* Set equal spacing between the cards */
+    width: 100%;
+    /* Match the width of the Features section */
+    margin: 0;
+    /* Prevent the grid from shifting sideways */
+}
+
+.feature-card {
+    background-color: #131F33;
+    /* Give each card a dark blue background */
+    padding: 35px 25px;
+    /* Add spacing inside each card */
+    border-radius: 12px;
+    /* Round the card corners */
+    border: 1px solid #26354A;
+    /* Add a subtle border */
+    text-align: left;
+    /* Align card text to the left */
+}
+
+.feature-card h3 {
+    font-size: 22px;
+    /* Set the card heading size */
+    color: #F8FAFC;
+    /* Make the heading white */
+}
+
+.feature-card p {
+    font-size: 16px;
+    /* Set the description text size */
+    color: #94A3B8;
+    /* Use grey for secondary text */
+    line-height: 1.6;
+    /* Improve readability */
+}
+
+.feature-card:hover {
+    border-color: #3B82F6;
+    /* Highlight the border when hovered */
+}
+
+@media (max-width: 768px) {
+    .feature-grid {
+        grid-template-columns: 1fr;
+        /* Stack cards vertically on smaller screens */
+    }
+}
+
+
+.feature-grid {
+    display: grid;
+    /* Arrange the feature cards in a grid */
+    grid-template-columns: repeat(3, 1fr);
+    /* Create three equal-width columns */
+    gap: 20px;
+    /* Keep a small gap between the cards */
+    width: 100%;
+    /* Fill the Features section */
+    max-width: none;
+    /* Remove the old width restriction */
+    margin: 0;
+    /* Remove margins that shift the cards */
+    padding: 0;
+    /* Remove extra spacing around the grid */
+}
+
+.feature-card {
+    background-color: #131F33;
+    /* Match the dark Figma card background */
+    border: 1px solid #26354A;
+    /* Add the subtle card border */
+    border-radius: 12px;
+    /* Round the card corners */
+    padding: 24px;
+    /* Reduce empty space inside each card */
+    min-height: 0;
+    /* Remove any forced minimum card height */
+    height: auto;
+    /* Let the content determine card height */
+    box-sizing: border-box;
+    /* Include padding within the card width */
+    text-align: left;
+    /* Align all card content to the left */
+}
+
+.feature-card h3 {
+    margin: 12px 0;
+    /* Reduce spacing around the title */
+    font-size: 20px;
+    /* Match the Figma title size */
+}
+
+.feature-card p {
+    margin: 0;
+    /* Remove unnecessary paragraph margins */
+    font-size: 15px;
+    /* Match the Figma description size */
+    line-height: 1.5;
+    /* Keep the description readable */
+}
+
+.feature-card a {
+    display: inline-block;
+    /* Allow controlled spacing above the link */
+    margin-top: 14px;
+    /* Keep the link close to the description */
+    color: #60A5FA;
+    /* Use the Figma link colour */
+    text-decoration: none;
+    /* Remove the default underline */
+    font-size: 14px;
+    /* Match the link text size */
+}
+
+.feature-icon {
+    display: block;
+    /* Place the icon on its own line */
+    font-size: 24px;
+    /* Match the Figma icon size */
+    color: #3B82F6;
+    /* Apply the blue accent colour */
+    margin-bottom: 12px;
+    /* Reduce the space below the icon */
+}
+
+.features {
+    width: 100%;
+    /* Use the available section width */
+    max-width: 1400px;
+    /* Limit the section to the Figma content width */
+    margin: 0 auto;
+    /* Centre the section horizontally */
+    padding: 20px 0 40px;
+    /* Control spacing around the section */
+    box-sizing: border-box;
+    /* Keep padding within the width */
+}
+
+.features h2 {
+    text-align: left;
+    /* Align the heading with the first card */
+    margin: 0 0 28px;
+    /* Set the gap between heading and cards */
+}
+
+
+
+.feature-card a:hover {
+    color: #93C5FD;
+    /* Lighten the link when hovered */
+    text-decoration: underline;
+    /* Add an underline when hovered */
+}
+
+
+.how-it-works {
+    max-width: 1200px;
+    /* Match the width of the other sections */
+    margin: 0 auto;
+    /* Centre the section horizontally */
+    padding: 50px 0 70px;
+    /* Add spacing above and below */
+}
+
+.how-it-works h2 {
+    font-size: 32px;
+    /* Set the section heading size */
+    color: #F8FAFC;
+    /* Use white text */
+    margin: 0 0 35px;
+    /* Add space below the heading */
+}
+
+.steps-grid {
+    display: grid;
+    /* Use CSS Grid for the steps */
+    grid-template-columns: repeat(3, 1fr);
+    /* Create three equal columns */
+    gap: 30px;
+    /* Add spacing between columns */
+}
+
+.step-number {
+    display: block;
+    /* Place the number on its own line */
+    color: #60A5FA;
+    /* Apply the blue accent colour */
+    font-size: 14px;
+    /* Set the number size */
+    font-weight: bold;
+    /* Make the number stand out */
+    margin-bottom: 15px;
+    /* Add space below the number */
+}
+
+.step h3 {
+    font-size: 18px;
+    /* Set the step heading size */
+    color: #F8FAFC;
+    /* Make the heading white */
+    margin: 0 0 12px;
+    /* Add space below the heading */
+}
+
+.step p {
+    font-size: 15px;
+    /* Set the description size */
+    color: #94A3B8;
+    /* Use muted grey text */
+    line-height: 1.6;
+    /* Improve readability */
+    margin: 0;
+    /* Remove default paragraph margins */
+}
+
+@media (max-width: 768px) {
+    .steps-grid {
+        grid-template-columns: 1fr;
+        /* Stack the steps on smaller screens */
+    }
+}
+
+
+.about-section {
+    max-width: 1400px;
+    /* Match the width of the other landing page sections */
+    margin: 20px auto 70px;
+    /* Centre the panel and add vertical spacing */
+    padding: 38px 34px;
+    /* Add space inside the panel */
+    background-color: #111C30;
+    /* Use the dark panel colour from Figma */
+    border-radius: 16px;
+    /* Round the panel corners */
+    box-sizing: border-box;
+    /* Include padding within the panel width */
+}
+
+.about-content {
+    display: grid;
+    /* Arrange the content using CSS Grid */
+    grid-template-columns: 1fr 1fr;
+    /* Create two equal columns */
+    align-items: start;
+    /* Align both columns at the top */
+    gap: 50px;
+    /* Add space between the columns */
+}
+
+.about-label {
+    display: block;
+    /* Place the label on its own line */
+    color: #60A5FA;
+    /* Apply the blue accent colour */
+    font-size: 12px;
+    /* Keep the introductory label small */
+    font-weight: 600;
+    /* Make the label slightly bold */
+    margin-bottom: 18px;
+    /* Add space below the label */
+}
+
+.about-left h2 {
+    color: #F8FAFC;
+    /* Set the heading colour to white */
+    font-size: 30px;
+    /* Match the Figma heading size */
+    margin: 0 0 16px;
+    /* Add space below the heading */
+}
+
+.about-left p {
+    color: #94A3B8;
+    /* Use muted text for the description */
+    font-size: 15px;
+    /* Set the description size */
+    line-height: 1.6;
+    /* Improve readability */
+    margin: 0;
+    /* Remove default paragraph margins */
+    max-width: 520px;
+    /* Keep the text at a readable width */
+}
+
+.about-right {
+    display: flex;
+    /* Arrange the benefits vertically */
+    flex-direction: column;
+    /* Stack the three benefits */
+    gap: 20px;
+    /* Add space between each benefit */
+    padding-left: 300px;
+}
+
+.about-right p {
+    display: flex;
+    /* Place the checkmark beside the text */
+    align-items: center;
+    /* Align the checkmark with the text */
+    gap: 14px;
+    /* Add space between the icon and text */
+    color: #F8FAFC;
+    /* Set the benefit text to white */
+    font-size: 14px;
+    /* Set the benefit text size */
+    margin: 0;
+    /* Remove default paragraph margins */
+}
+
+.check-icon {
+    color: #10B981;
+    /* Apply the green checkmark colour */
+    font-size: 18px;
+    /* Make the checkmark visible */
+    font-weight: bold;
+    /* Make the checkmark stand out */
+}
+
+@media (max-width: 768px) {
+    .about-content {
+        grid-template-columns: 1fr;
+        /* Stack both columns on smaller screens */
+    }
+}
+
+.features,
+.how-it-works,
+.about-section {
+    width: 100%;
+    /* Allow all three sections to use the available width */
+    max-width: 1400px;
+    /* Give all sections the same maximum width */
+    margin-left: auto;
+    /* Centre each section horizontally */
+    margin-right: auto;
+    /* Centre each section horizontally */
+    box-sizing: border-box;
+    /* Include padding within the section width */
+}
+
+.how-it-works {
+    padding-top: 35px;
+    /* Reduce the gap above the How it works heading */
+    padding-bottom: 35px;
+    /* Reduce the gap below the three steps */
+}
+
+.about-section {
+    margin-top: 20px;
+    /* Reduce the gap between the steps and About panel */
+}
+
+.features h2 {
+    text-align: left;
+    /* Keep the heading aligned with the feature cards */
+}
+
+.steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Spread the three steps evenly */
+}
+
+.hero,
+.features,
+.how-it-works,
+.about-section {
+    width: calc(100% - 80px);
+    /* Keep equal spacing on the left and right */
+    max-width: 1400px;
+    /* Give all four sections the same maximum width */
+    margin-left: auto;
+    /* Centre the sections horizontally */
+    margin-right: auto;
+    /* Centre the sections horizontally */
+    box-sizing: border-box;
+    /* Include padding within the width */
+}
+
+.cta-section {
+    display: flex;
+    /* Position the text and button side by side */
+    justify-content: space-between;
+    /* Push the text left and button right */
+    align-items: center;
+    /* Centre both elements vertically */
+    gap: 30px;
+    /* Maintain space between the text and button */
+    width: calc(100% - 80px);
+    /* Match the other sections' horizontal spacing */
+    max-width: 1400px;
+    /* Keep the same maximum content width */
+    margin: 40px auto 20px;
+    /* Centre the panel and add vertical spacing */
+    padding: 55px 35px;
+    /* Add space inside the blue panel */
+    background-color: #162E55;
+    /* Apply the blue background from Figma */
+    border-radius: 16px;
+    /* Round the panel corners */
+    box-sizing: border-box;
+    /* Include padding within the total width */
+}
+
+.cta-content h2 {
+    color: #F8FAFC;
+    /* Set the heading colour to white */
+    font-size: 32px;
+    /* Make the heading prominent */
+    margin: 0 0 14px;
+    /* Add space below the heading */
+}
+
+.cta-content p {
+    color: #94A3B8;
+    /* Use muted text for the description */
+    font-size: 15px;
+    /* Match the Figma description size */
+    margin: 0;
+    /* Remove default paragraph margins */
+}
+
+.cta-button {
+    display: inline-block;
+    /* Allow the link to behave like a button */
+    padding: 16px 55px;
+    /* Set the button's internal spacing */
+    background-color: #3B82F6;
+    /* Use the primary blue colour */
+    color: #FFFFFF;
+    /* Set the button text to white */
+    border-radius: 8px;
+    /* Round the button corners */
+    text-decoration: none;
+    /* Remove the link underline */
+    font-weight: 600;
+    /* Make the button text slightly bold */
+    white-space: nowrap;
+    /* Keep Get Started on one line */
+}
+
+.cta-button:hover {
+    background-color: #2563EB;
+    /* Darken the button when hovered */
+}
+
+@media (max-width: 768px) {
+    .cta-section {
+        flex-direction: column;
+        /* Stack the text and button on small screens */
+        align-items: flex-start;
+        /* Align both elements to the left */
+        padding: 30px 24px;
+        /* Reduce padding on smaller screens */
+    }
+}
+
+.site-footer {
+    width: calc(100% - 80px);
+    /* Match the width of the other landing page sections */
+    max-width: 1400px;
+    /* Keep the footer within the same content width */
+    margin: 0 auto;
+    /* Centre the footer and add space above it */
+    padding: 30px 0 35px;
+    /* Add internal spacing above and below */
+    border-top: 1px solid #26354A;
+    /* Add the thin divider shown in Figma */
+    box-sizing: border-box;
+    /* Include padding within the total width */
+}
+
+.footer-top {
+    display: flex;
+    /* Arrange the logo and project description in one row */
+    justify-content: space-between;
+    /* Push the logo left and description right */
+    align-items: center;
+    /* Align both elements vertically */
+    gap: 20px;
+    /* Keep space between the two elements */
+}
+
+.footer-brand {
+    display: flex;
+    /* Place the logo beside the website name */
+    align-items: center;
+    /* Centre the logo and text vertically */
+    gap: 12px;
+    /* Add spacing between the logo and text */
+    color: #F8FAFC;
+    /* Use white text for the brand */
+    font-size: 24px;
+    /* Match the Figma brand size */
+    font-weight: 700;
+    /* Make the website name bold */
+}
+
+.footer-logo {
+    display: flex;
+    /* Allow the checkmark to be centred */
+    align-items: center;
+    /* Centre the checkmark vertically */
+    justify-content: center;
+    /* Centre the checkmark horizontally */
+    width: 36px;
+    /* Set the logo width */
+    height: 36px;
+    /* Set the logo height */
+    background-color: #3B82F6;
+    /* Apply the blue logo background */
+    color: #FFFFFF;
+    /* Make the checkmark white */
+    border-radius: 9px;
+    /* Round the logo corners */
+    font-size: 22px;
+    /* Set the checkmark size */
+}
+
+.footer-top p {
+    color: #94A3B8;
+    /* Use muted text for the project description */
+    font-size: 13px;
+    /* Keep the description small */
+    margin: 0;
+    /* Remove default paragraph spacing */
+}
+
+.footer-bottom {
+    display: flex;
+    /* Arrange copyright and links horizontally */
+    justify-content: space-between;
+    /* Place copyright left and links right */
+    align-items: center;
+    /* Align both elements vertically */
+    gap: 20px;
+    /* Maintain spacing between both groups */
+    margin-top: 30px;
+    /* Add space below the top row */
+}
+
+.footer-bottom p {
+    color: #94A3B8;
+    /* Use muted text for the copyright */
+    font-size: 13px;
+    /* Match the Figma copyright size */
+    margin: 0;
+    /* Remove default paragraph margins */
+}
+
+.footer-links {
+    display: flex;
+    /* Display the links in one horizontal row */
+    gap: 45px;
+    /* Add space between Privacy, Terms and Contact */
+}
+
+.footer-links a {
+    color: #94A3B8;
+    /* Apply the muted link colour */
+    text-decoration: none;
+    /* Remove the default underline */
+    font-size: 13px;
+    /* Match the Figma footer link size */
+}
+
+.footer-links a:hover {
+    color: #3B82F6;
+    /* Turn links blue when hovered */
+}
+
+@media (max-width: 768px) {
+
+    .footer-top,
+    .footer-bottom {
+        flex-direction: column;
+        /* Stack the footer rows on smaller screens */
+        align-items: flex-start;
+        /* Align the content to the left */
+    }
+
+    .footer-links {
+        gap: 24px;
+        /* Reduce spacing between links on mobile */
+    }
+}

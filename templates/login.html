@@ -1,0 +1,140 @@
+<!DOCTYPE html> <!-- Declare the HTML5 document -->
+<html lang="en"> <!-- Set the page language to English -->
+
+<head> <!-- Start the page settings -->
+    <meta charset="UTF-8"> <!-- Support standard characters -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Support different screen sizes -->
+    <title>Login | PhishMirror</title> <!-- Set the browser tab title -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Load shared website styling through Flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <!-- Load Login page styling through Flask -->
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script> <!-- Load the existing API helper -->
+    <script src="{{ url_for('static', filename='js/login.js') }}" defer></script> <!-- Load the login functionality -->
+    <meta name="csrf-token" content="{{ csrf_token() }}"> <!-- CSRF token for JavaScript requests -->
+</head> <!-- End the page settings -->
+
+<body class="login-page"> <!-- Apply Login-specific styling -->
+
+    <header class="login-header"> <!-- Start the top navigation -->
+
+        <a href="index.html" class="login-brand"> <!-- Link the logo to the homepage -->
+            <span class="login-brand-icon">✓</span> <!-- Display a temporary shield-style logo -->
+            <span>PhishMirror</span> <!-- Display the website name -->
+        </a> <!-- End the logo link -->
+
+        <a href="{{ url_for('home') }}" class="back-home">← Back to home</a>
+
+    </header> <!-- End the top navigation -->
+
+    <main class="login-layout"> <!-- Create the two-column Login layout -->
+
+        <section class="login-info"> <!-- Start the left information panel -->
+
+            <div class="login-info-content"> <!-- Group the left panel content -->
+
+                <div class="login-shield">♢</div> <!-- Display a temporary security shield icon -->
+
+                <h1>A safer inbox starts<br>with a smarter you.</h1> <!-- Display the main Figma heading -->
+
+                <p class="login-intro">Welcome back to your cybersecurity journey.<br>Detect threats and keep your
+                    instincts sharp.</p> <!-- Display the introductory text -->
+
+                <div class="login-tips"> <!-- Create the cybersecurity tips panel -->
+
+                    <span class="tips-label">A SMALL HABIT. A BIG DIFFERENCE.</span> <!-- Display the tips heading -->
+
+                    <p><span class="tip-check">✓</span> Pause before opening unfamiliar links</p>
+                    <!-- Display the first security tip -->
+
+                    <p><span class="tip-check">✓</span> Check the sender, not just the display name</p>
+                    <!-- Display the second security tip -->
+
+                    <p><span class="tip-check">✓</span> Verify requests through a trusted channel</p>
+                    <!-- Display the third security tip -->
+
+                </div> <!-- End the cybersecurity tips panel -->
+
+                <p class="login-project-note">A university software engineering group project</p>
+                <!-- Display the project description -->
+
+            </div> <!-- End the left panel content -->
+
+        </section> <!-- End the left information panel -->
+
+        <section class="login-form-section"> <!-- Start the right Login panel -->
+
+            <div class="login-form-container"> <!-- Keep the form at a readable width -->
+
+                <h2>Welcome back</h2> <!-- Display the Login heading -->
+
+                <p class="login-subtitle">Log in to your PhishMirror account.</p> <!-- Explain the form -->
+
+                <form id="login-form" method="POST" action="{{ url_for('login') }}">
+                    <!-- Submit credentials securely to Flask using POST -->
+
+                    <label for="email">Email address</label> <!-- Label the email field -->
+
+                    <input type="email" id="email" name="email" placeholder="you@university.edu" autocomplete="email"
+                        required> <!-- Collect the email address -->
+
+                    <label for="password">Password</label> <!-- Label the password field -->
+
+                    <div class="password-field"> <!-- Group the password input and visibility button -->
+
+                        <input type="password" id="password" name="password" placeholder="Enter your password"
+                            autocomplete="current-password" required> <!-- Collect the password -->
+
+                        <button type="button" id="toggle-password" class="password-toggle"
+                            aria-label="Show password">◉</button>
+                        <!-- Reserve a button for showing or hiding the password -->
+
+                    </div> <!-- End the password field -->
+
+                    <div class="login-options"> <!-- Group the extra Login options -->
+
+                        <label class="remember-option"> <!-- Create the Remember me option -->
+                            <input type="checkbox" id="remember-me"> <!-- Allow the user to select Remember me -->
+                            <span>Remember me</span> <!-- Display the checkbox label -->
+                        </label> <!-- End the Remember me option -->
+
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                        <!-- Placeholder until password recovery is implemented -->
+
+                    </div> <!-- End the Login options -->
+                    <p id="login-message" role="status" aria-live="polite"></p> <!-- Display authentication feedback -->
+                    <button type="submit" class="login-submit">Login</button>
+                    <!-- Submit the form once JavaScript is connected -->
+
+                </form> <!-- End the Login form -->
+
+
+
+                <p class="login-register">New to PhishMirror? <a href="{{ url_for('register_page') }}">Register</a></p>
+                <!-- Link to account registration -->
+
+                <p class="login-security-note">♙ &nbsp; Your learning. Your progress. Securely protected.</p>
+                <!-- Display the security reassurance -->
+
+
+        </section> <!-- End the right Login panel -->
+
+    </main> <!-- End the two-column layout -->
+
+    <footer class="login-footer"> <!-- Start the Login page footer -->
+
+        <p>© 2026 PhishMirror learn. Detect. Protect</p> <!-- Display the copyright -->
+
+        <nav aria-label="Login footer links"> <!-- Group the footer links -->
+            <a href="/privacy">Privacy</a> <!-- Link to the future Privacy page -->
+            <span>·</span> <!-- Separate the links -->
+            <a href="/terms">Terms</a> <!-- Link to the future Terms page -->
+            <span>·</span> <!-- Separate the links -->
+            <a href="/support">Support</a> <!-- Link to the future Support page -->
+        </nav> <!-- End the footer links -->
+
+    </footer> <!-- End the Login footer -->
+
+</body> <!-- End the visible page -->
+
+</html> <!-- End the HTML document -->
