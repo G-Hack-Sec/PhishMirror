@@ -260,11 +260,66 @@ git commit -m "Describe your changes"
 git push origin YOUR-BRANCH-NAME
 ```
 
-Replace `YOUR-BRANCH-NAME` with your assigned branch and `PATH-TO-YOUR-FILES` with the files or folders you changed.
+## Running PhishMirror Locally
 
-## Integration
+### Requirements
+- Python 3.11 or later
+- Git
+- VS Code or another code editor
 
-The Flask backend connects the phishing detection, simulation, adaptive training and frontend components. Completed features will be reviewed and merged into the `main` branch.
+### Setup
+
+1. Clone the repository and open the PhishMirror folder.
+2. Create a virtual environment:
+
+   ```powershell
+   python -m venv .venv
+   ```
+
+3. Activate the virtual environment on Windows:
+
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+4. Install dependencies:
+
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
+
+5. Create a `.env` file in the project root and generate a unique secret key:
+
+   ```powershell
+   $secret = python -c "import secrets; print(secrets.token_hex(32))"
+   Set-Content -Path .env -Value "SECRET_KEY=$secret"
+   ```
+
+6. Start the Flask application:
+
+   ```powershell
+   python app.py
+   ```
+
+7. Open the local address displayed in the terminal, normally `http://127.0.0.1:5000`.
+
+### Running Tests
+
+Install pytest if necessary:
+
+```powershell
+python -m pip install pytest
+```
+
+Run the test suite:
+
+```powershell
+python -m pytest tests/ -q
+```
+
+### Security
+
+Each developer must generate their own `SECRET_KEY`. Never commit `.env` files, local databases or virtual environments to GitHub.
 
 ## Project Status
 

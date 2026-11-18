@@ -1,0 +1,127 @@
+<!DOCTYPE html> <!-- Declare an HTML5 document -->
+<html lang="en"> <!-- Set the document language -->
+
+<head> <!-- Start the page settings -->
+    <meta charset="UTF-8"> <!-- Support standard characters -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Support responsive layouts -->
+    <title>Register | PhishMirror</title> <!-- Set the browser tab title -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <!-- Load shared Login page styling through Flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+    <!-- Load Registration page styling through Flask -->
+    <meta name="csrf-token" content="{{ csrf_token() }}"> <!-- CSRF token for JavaScript -->
+
+</head> <!-- End the page settings -->
+
+<body class="login-page register-page"> <!-- Apply shared layout and registration styles -->
+
+    <header class="login-header"> <!-- Start the page header -->
+        <a href="/" class="login-brand"> <!-- Link the brand to the homepage -->
+            <span class="login-brand-icon">✓</span> <!-- Display the temporary brand icon -->
+            <span>PhishMirror</span> <!-- Display the brand name -->
+        </a> <!-- End the brand link -->
+
+        <a href="/" class="back-home">← Back to home</a> <!-- Return to the homepage -->
+    </header> <!-- End the header -->
+
+    <main class="login-layout"> <!-- Create the two-column layout -->
+
+        <section class="login-info"> <!-- Start the left information panel -->
+            <div class="login-info-content"> <!-- Group the left panel content -->
+
+                <div class="login-shield">♢</div> <!-- Reserve space for the shield icon -->
+
+                <h1>Your awareness is<br>your strongest defence.</h1> <!-- Display the Figma heading -->
+
+                <p class="login-intro">Build the skills to recognise phishing.<br>One email, one lesson, one better
+                    habit at a time.</p> <!-- Display the introduction -->
+
+                <div class="login-tips"> <!-- Create the learning journey card -->
+                    <span class="tips-label">YOUR LEARNING JOURNEY</span> <!-- Display the card heading -->
+
+                    <p><span class="tip-check">✓</span> Analyse suspicious emails with clear explanations</p>
+                    <!-- First learning benefit -->
+
+                    <p><span class="tip-check">✓</span> Practise safely with simulated threats</p>
+                    <!-- Second learning benefit -->
+
+                    <p><span class="tip-check">✓</span> Track your progress as you learn</p>
+                    <!-- Third learning benefit -->
+                </div> <!-- End the learning journey card -->
+
+                <p class="login-project-note">A university software engineering group project</p>
+                <!-- Display the project note -->
+
+            </div> <!-- End the left panel content -->
+        </section> <!-- End the left panel -->
+
+        <section class="login-form-section"> <!-- Start the right registration panel -->
+            <div class="login-form-container"> <!-- Set the form container width -->
+
+                <h2>Create your account</h2> <!-- Display the registration heading -->
+
+                <p class="login-subtitle">Start your journey to better phishing awareness.</p>
+                <!-- Display the form description -->
+
+                <form id="register-form" class="register-form" onsubmit="return false;">
+                    <!-- Create the registration form -->
+
+                    <label for="username">Username</label> <!-- Label the username field -->
+                    <input type="text" id="username" name="username" placeholder="Choose a username"
+                        autocomplete="username" required> <!-- Collect the username -->
+
+                    <label for="email">Email address</label> <!-- Label the email field -->
+                    <input type="email" id="email" name="email" placeholder="you@university.edu" autocomplete="email"
+                        required> <!-- Collect the email address -->
+
+                    <label for="password">Password</label> <!-- Label the password field -->
+
+                    <div class="password-field"> <!-- Group the password input and visibility button -->
+                        <input type="password" id="password" name="password" placeholder="Create a strong password"
+                            autocomplete="new-password" minlength="8" required> <!-- Collect the password -->
+                        <button type="button" id="toggle-password" class="password-toggle"
+                            aria-label="Show password">◉</button> <!-- Reserve the visibility toggle -->
+                    </div> <!-- End the password field -->
+
+                    <p class="register-password-hint">Use 8+ characters with letters, numbers and symbols.</p>
+                    <!-- Display password guidance -->
+
+                    <p class="register-terms">By registering, you agree to our Terms of Service<br>and Privacy Policy.
+                    </p> <!-- Display the registration notice -->
+
+                    <button type="submit" class="login-submit">Register</button> <!-- Submit registration details -->
+
+                </form> <!-- End the registration form -->
+
+                <p id="register-message" role="status" aria-live="polite"></p>
+                <!-- Reserve space for registration feedback -->
+
+                <p class="login-register">Already have an account? <a href="/login-page">Log in</a></p>
+                <!-- Link to the Login page -->
+
+                <p class="login-security-note">♙ &nbsp; Your learning. Your progress. Securely protected.</p>
+                <!-- Display the security message -->
+
+            </div> <!-- End the form container -->
+        </section> <!-- End the right panel -->
+
+    </main> <!-- End the two-column layout -->
+
+    <footer class="login-footer"> <!-- Start the page footer -->
+        <p>© 2026 PhishMirror</p> <!-- Display copyright -->
+
+        <nav aria-label="Registration footer links"> <!-- Group footer links -->
+            <a href="/privacy">Privacy</a> <!-- Privacy page placeholder -->
+            <span>·</span> <!-- Link separator -->
+            <a href="/terms">Terms</a> <!-- Terms page placeholder -->
+            <span>·</span> <!-- Link separator -->
+            <a href="/support">Support</a> <!-- Support page placeholder -->
+        </nav> <!-- End footer links -->
+    </footer> <!-- End the footer -->
+
+</body> <!-- End the page body -->
+
+</html> <!-- End the document -->
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<!-- Load the shared JavaScript API functions from main.js -->

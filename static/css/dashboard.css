@@ -1,0 +1,1053 @@
+.dashboard-stats {
+    display: grid;
+    /* Arrange the statistics in a grid */
+    grid-template-columns: repeat(3, 1fr);
+    /* Create three equal-width columns */
+    gap: 22px;
+    /* Add spacing between the cards */
+    margin-top: 26px;
+    /* Separate the cards from the welcome section */
+}
+
+.stat-card {
+    background-color: #142035;
+    /* Apply the Figma card background */
+    border: 1px solid #263750;
+    /* Add a subtle border */
+    border-radius: 12px;
+    /* Round the card corners */
+    padding: 26px;
+    /* Add internal spacing */
+    min-width: 0;
+    /* Prevent content from expanding the grid */
+    box-sizing: border-box;
+    /* Keep padding within the card dimensions */
+}
+
+.stat-card-header {
+    display: flex;
+    /* Position the heading and icon horizontally */
+    align-items: center;
+    /* Align them vertically */
+    justify-content: space-between;
+    /* Push the icon to the right */
+    gap: 12px;
+    /* Add spacing between the elements */
+}
+
+.stat-card-header h2 {
+    margin: 0;
+    /* Remove default heading margins */
+    font-size: 14px;
+    /* Match the Figma label size */
+    font-weight: 500;
+    /* Use medium-weight text */
+    color: #94A3B8;
+    /* Apply muted text colour */
+}
+
+.stat-icon {
+    font-size: 22px;
+    /* Set the icon size */
+}
+
+.stat-icon-blue {
+    color: #3B82F6;
+    /* Use blue for analysed emails */
+}
+
+.stat-icon-yellow {
+    color: #FBBF24;
+    /* Use yellow for suspicious emails */
+}
+
+.stat-icon-green {
+    color: #10B981;
+    /* Use green for the training score */
+}
+
+.stat-value {
+    display: block;
+    /* Place the value on its own line */
+    margin-top: 22px;
+    /* Separate the value from the heading */
+    font-size: 38px;
+    /* Make the statistic prominent */
+    font-weight: 700;
+    /* Use bold text */
+    line-height: 1.2;
+    /* Control the value's height */
+    color: #F8FAFC;
+    /* Display the value in white */
+}
+
+.stat-card p {
+    margin: 16px 0 0;
+    /* Add spacing above the description */
+    font-size: 12px;
+    /* Match the Figma description size */
+    color: #94A3B8;
+    /* Apply muted text colour */
+}
+
+.stat-card p.stat-positive {
+    color: #10B981;
+    /* Highlight positive progress in green */
+}
+
+.dashboard-workspace {
+    display: grid;
+    /* Arrange the two dashboard panels */
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    /* Prevent column overflow */
+    gap: 22px;
+    /* Space between panels */
+    margin-top: 26px;
+    /* Space below statistics */
+    align-items: stretch;
+    /* Equal-height panels */
+}
+
+.quick-analyser-card,
+.training-progress-card {
+    background-color: #142035;
+    /* Apply the Figma card background */
+    border: 1px solid #263750;
+    /* Add a subtle border */
+    border-radius: 12px;
+    /* Round the card corners */
+    padding: 26px;
+    /* Add spacing inside the panels */
+    box-sizing: border-box;
+    /* Keep padding within panel dimensions */
+    min-width: 0;
+    /* Prevent content from expanding the grid */
+}
+
+.quick-analyser-card h2,
+.training-progress-card h2 {
+    color: #F8FAFC;
+    /* Display headings in white */
+    font-size: 20px;
+    /* Set the panel heading size */
+    margin: 0 0 24px;
+    /* Add space below the headings */
+}
+
+.analyser-heading-icon {
+    color: #3B82F6;
+    /* Apply the blue icon colour */
+    margin-right: 10px;
+    /* Separate the icon from the heading */
+}
+
+.analyser-description {
+    color: #94A3B8;
+    /* Use muted description text */
+    font-size: 14px;
+    /* Set the description size */
+    margin-bottom: 20px;
+    /* Add space above the input */
+}
+
+.quick-email-input {
+    position: relative;
+    /* Create a positioning context */
+    background-color: #0B1120;
+    /* Apply the dark input background */
+    border: 1px solid #263750;
+    /* Add a subtle border */
+    border-radius: 8px;
+    /* Round the input corners */
+    padding: 16px;
+    /* Add internal spacing */
+}
+
+.quick-email-input:focus-within {
+    border-color: #3B82F6;
+    /* Highlight the container when typing */
+}
+
+.quick-email-input textarea {
+    width: 100%;
+    /* Fill the input container */
+    min-height: 32px;
+    /* Provide room for the placeholder */
+    background: transparent;
+    /* Use the container background */
+    border: none;
+    /* Remove the textarea border */
+    outline: none;
+    /* Use the parent focus indicator */
+    color: #F8FAFC;
+    /* Display typed text in white */
+    font: inherit;
+    /* Inherit the website typography */
+    font-size: 14px;
+    /* Match the Figma text size */
+    resize: vertical;
+    /* Allow the user to expand the input */
+    box-sizing: border-box;
+    /* Keep the width within the container */
+}
+
+.quick-email-input textarea::placeholder {
+    color: #94A3B8;
+    /* Use muted placeholder text */
+}
+
+.quick-email-input p {
+    color: #64748B;
+    /* Use subtle guidance text */
+    font-size: 12px;
+    /* Keep the guidance compact */
+    margin: 8px 0 0;
+    /* Add spacing above the guidance */
+}
+
+.quick-analyser-actions {
+    display: flex;
+    /* Arrange the button and link horizontally */
+    align-items: center;
+    /* Align the controls vertically */
+    gap: 16px;
+    /* Add spacing between controls */
+    margin-top: 20px;
+    /* Separate controls from the input */
+}
+
+.quick-analyser-actions a {
+    color: #93C5FD;
+    /* Apply the light blue link colour */
+    font-size: 13px;
+    /* Set the link text size */
+    text-decoration: none;
+    /* Remove the default underline */
+}
+
+.training-score-overview {
+    display: flex;
+    /* Position the progress ring beside the score */
+    align-items: center;
+    /* Centre both elements vertically */
+    gap: 24px;
+    /* Separate the ring and score */
+    margin: 26px 0;
+    /* Add vertical spacing */
+}
+
+.training-progress-ring {
+    width: 88px;
+    /* Ring width */
+    height: 88px;
+    /* Ring height */
+    border-radius: 50%;
+    /* Circular shape */
+    background: conic-gradient(#3B82F6 0% var(--progress, 0%),
+            #293B56 var(--progress, 0%) 100%);
+    /* Use the actual training percentage */
+    position: relative;
+    /* Position inner circle */
+    flex-shrink: 0;
+    /* Prevent shrinking */
+}
+
+.training-progress-ring::after {
+    content: "";
+    /* Create the centre of the ring */
+    position: absolute;
+    /* Position it inside the outer circle */
+    inset: 9px;
+    /* Control the ring thickness */
+    border-radius: 50%;
+    /* Keep the centre circular */
+    background-color: #142035;
+    /* Match the panel background */
+}
+
+.training-score-details {
+    display: flex;
+    /* Enable vertical score layout */
+    flex-direction: column;
+    /* Stack the value and label */
+    gap: 6px;
+    /* Separate the score and description */
+}
+
+.training-score-details strong {
+    color: #F8FAFC;
+    /* Display the score in white */
+    font-size: 32px;
+    /* Make the score prominent */
+}
+
+.training-score-details span,
+.training-modules-count {
+    color: #94A3B8;
+    /* Use muted secondary text */
+    font-size: 13px;
+    /* Set the description size */
+}
+
+.training-progress-track {
+    width: 100%;
+    /* Fill the available panel width */
+    height: 7px;
+    /* Set the progress bar thickness */
+    background-color: #293B56;
+    /* Display the remaining progress */
+    border-radius: 10px;
+    /* Round the progress bar */
+    overflow: hidden;
+    /* Keep the fill inside the rounded track */
+    margin-top: 18px;
+    /* Add space above the bar */
+}
+
+.training-progress-fill {
+    width: 66.67%;
+    /* Represent 4 of 6 completed modules */
+    height: 100%;
+    /* Fill the track vertically */
+    background-color: #3B82F6;
+    /* Apply the blue progress colour */
+    border-radius: 10px;
+    /* Round the filled portion */
+}
+
+.training-next-module {
+    color: #F8FAFC;
+    /* Display the next module in white */
+    font-size: 13px;
+    /* Set the text size */
+    margin: 20px 0;
+    /* Add vertical spacing */
+}
+
+.training-continue-button {
+    display: block;
+    /* Make the link fill the available width */
+    padding: 13px;
+    /* Add button spacing */
+    border: 1px solid #263750;
+    /* Add an outlined border */
+    border-radius: 8px;
+    /* Round the button corners */
+    color: #F8FAFC;
+    /* Display the button text in white */
+    font-size: 14px;
+    /* Set the button text size */
+    font-weight: 600;
+    /* Make the label prominent */
+    text-align: center;
+    /* Centre the button text */
+    text-decoration: none;
+    /* Remove the link underline */
+}
+
+.training-continue-button:hover {
+    border-color: #3B82F6;
+    /* Highlight the button on hover */
+}
+
+.visually-hidden {
+    position: absolute;
+    /* Remove the label from visual layout */
+    width: 1px;
+    /* Reduce its visible width */
+    height: 1px;
+    /* Reduce its visible height */
+    padding: 0;
+    /* Remove internal spacing */
+    margin: -1px;
+    /* Remove it from normal positioning */
+    overflow: hidden;
+    /* Hide its contents visually */
+    clip: rect(0, 0, 0, 0);
+    /* Clip the label */
+    white-space: nowrap;
+    /* Prevent wrapping */
+    border: 0;
+    /* Remove any border */
+}
+
+.recent-analysis-card {
+    background-color: #142035;
+    /* Match the Figma card background */
+    border: 1px solid #263750;
+    /* Add the subtle card border */
+    border-radius: 12px;
+    /* Round the card corners */
+    padding: 26px;
+    /* Add internal spacing */
+    margin-top: 26px;
+    /* Separate the card from the workspace */
+    box-sizing: border-box;
+    /* Keep padding within the card width */
+}
+
+.recent-analysis-header {
+    display: flex;
+    /* Arrange the heading and link horizontally */
+    justify-content: space-between;
+    /* Position them at opposite ends */
+    align-items: center;
+    /* Align them vertically */
+    margin-bottom: 22px;
+    /* Add spacing above the table */
+}
+
+.recent-analysis-header h2 {
+    color: #F8FAFC;
+    /* Display the heading in white */
+    font-size: 20px;
+    /* Match the Figma heading size */
+    margin: 0;
+    /* Remove default heading margins */
+}
+
+.recent-analysis-header a {
+    color: #93C5FD;
+    /* Use light blue for the history link */
+    font-size: 13px;
+    /* Set the link size */
+    text-decoration: none;
+    /* Remove the underline */
+}
+
+.recent-analysis-table-wrapper {
+    width: 100%;
+    /* Use the full available card width */
+    overflow-x: auto;
+    /* Allow scrolling on narrow screens */
+}
+
+.recent-analysis-table {
+    width: 100%;
+    /* Fill the table container */
+    border-collapse: collapse;
+    /* Remove spacing between cells */
+    text-align: left;
+    /* Align the table content to the left */
+}
+
+.recent-analysis-table thead {
+    background-color: #111C30;
+    /* Apply the darker table header background */
+}
+
+.recent-analysis-table th {
+    padding: 14px 12px;
+    /* Add spacing inside table headings */
+    color: #94A3B8;
+    /* Use muted heading text */
+    font-size: 11px;
+    /* Keep the headings compact */
+    font-weight: 600;
+    /* Make headings slightly bolder */
+}
+
+.recent-analysis-table td {
+    padding: 17px 12px;
+    /* Add spacing between email records */
+    vertical-align: middle;
+    /* Centre table content vertically */
+}
+
+.recent-email-subject {
+    display: block;
+    /* Put the subject on its own line */
+    color: #F8FAFC;
+    /* Display the subject in white */
+    font-size: 14px;
+    /* Set the subject size */
+    margin-bottom: 5px;
+    /* Separate subject and sender */
+}
+
+.recent-email-sender {
+    display: block;
+    /* Put the sender below the subject */
+    color: #94A3B8;
+    /* Use muted sender text */
+    font-size: 12px;
+    /* Set the sender size */
+}
+
+.recent-analysis-date {
+    color: #94A3B8;
+    /* Use muted date text */
+    font-size: 13px;
+    /* Set the date size */
+}
+
+.verdict-badge {
+    display: inline-block;
+    /* Allow padding around the verdict */
+    padding: 7px 13px;
+    /* Add spacing inside the badge */
+    border-radius: 20px;
+    /* Create the pill shape */
+    font-size: 13px;
+    /* Set the verdict text size */
+    min-width: 65px;
+    /* Keep badge widths consistent */
+    text-align: center;
+    /* Centre the verdict text */
+}
+
+.verdict-phishing {
+    color: #FB7185;
+    /* Use red-pink for phishing */
+    background-color: #30263D;
+    /* Apply a subtle red-tinted background */
+}
+
+.verdict-safe {
+    color: #10B981;
+    /* Use green for safe results */
+    background-color: #15343D;
+    /* Apply a subtle green-tinted background */
+}
+
+.verdict-suspicious {
+    color: #FBBF24;
+    /* Use yellow for suspicious results */
+    background-color: #33312B;
+    /* Apply a subtle yellow-tinted background */
+}
+
+.recent-row-arrow {
+    color: #94A3B8;
+    /* Use muted arrow colour */
+    font-size: 28px;
+    /* Make the details indicator visible */
+    text-align: center;
+    /* Centre the indicator */
+}
+
+.dashboard-disclaimer {
+    color: #94A3B8;
+    /* Use muted disclaimer text */
+    font-size: 13px;
+    /* Keep the disclaimer compact */
+    margin: 30px 0;
+    /* Add spacing around the disclaimer */
+}
+
+/* DASHBOARD PAGE */
+
+* {
+    box-sizing: border-box;
+    /* Include padding and borders in element widths */
+}
+
+body.dashboard-page {
+    margin: 0;
+    /* Remove the browser's default margin */
+    min-height: 100vh;
+    /* Fill the browser height */
+    background-color: #0B1120;
+    /* Apply the dark navy background */
+    color: #F8FAFC;
+    /* Set the default text colour */
+    font-family: Arial, sans-serif;
+    /* Use a consistent website font */
+}
+
+.dashboard-layout {
+    display: flex;
+    /* Position the sidebar and content horizontally */
+    min-height: 100vh;
+    /* Make the layout fill the screen */
+}
+
+/* LEFT SIDEBAR */
+
+.dashboard-sidebar {
+    width: 260px;
+    /* Set the sidebar width */
+    height: 100vh;
+    /* Fill the browser height */
+    position: sticky;
+    /* Keep the sidebar visible while scrolling */
+    top: 0;
+    /* Stick to the top of the browser */
+    flex-shrink: 0;
+    /* Prevent the sidebar from shrinking */
+    display: flex;
+    /* Enable vertical layout */
+    flex-direction: column;
+    /* Stack sidebar elements */
+    background-color: #111C30;
+    /* Apply the lighter navy background */
+    border-right: 1px solid #263750;
+    /* Add a subtle divider */
+    padding: 28px 18px;
+    /* Add internal spacing */
+    overflow-y: auto;
+    /* Allow sidebar scrolling if needed */
+}
+
+.sidebar-brand {
+    display: flex;
+    /* Arrange the icon and brand horizontally */
+    align-items: center;
+    /* Align them vertically */
+    gap: 12px;
+    /* Separate the icon and text */
+    padding: 0 12px;
+    /* Align the brand with navigation links */
+    color: #F8FAFC;
+    /* Make the brand text white */
+    font-size: 21px;
+    /* Set the brand size */
+    font-weight: 700;
+    /* Make the brand bold */
+    text-decoration: none;
+    /* Remove the link underline */
+}
+
+.sidebar-brand-icon {
+    width: 36px;
+    /* Set the icon width */
+    height: 36px;
+    /* Set the icon height */
+    display: flex;
+    /* Enable icon alignment */
+    align-items: center;
+    /* Centre the icon vertically */
+    justify-content: center;
+    /* Centre the icon horizontally */
+    background-color: #2563EB;
+    /* Apply the blue background */
+    border-radius: 9px;
+    /* Round the icon corners */
+    color: #FFFFFF;
+    /* Make the icon white */
+}
+
+.sidebar-navigation {
+    margin-top: 48px;
+    /* Separate navigation from the logo */
+}
+
+.sidebar-label {
+    color: #64748B;
+    /* Use muted heading text */
+    font-size: 11px;
+    /* Keep the heading compact */
+    font-weight: 700;
+    /* Make the heading prominent */
+    letter-spacing: 1.5px;
+    /* Space the heading letters */
+    padding-left: 14px;
+    /* Align the heading with links */
+    margin-bottom: 20px;
+    /* Separate the heading from navigation */
+}
+
+.sidebar-link {
+    display: flex;
+    /* Arrange icon and text horizontally */
+    align-items: center;
+    /* Centre them vertically */
+    gap: 14px;
+    /* Separate icon and text */
+    padding: 14px;
+    /* Add clickable space */
+    margin-bottom: 6px;
+    /* Separate navigation links */
+    border-radius: 8px;
+    /* Round the navigation background */
+    color: #94A3B8;
+    /* Use muted link text */
+    font-size: 14px;
+    /* Set the navigation text size */
+    text-decoration: none;
+    /* Remove the underline */
+}
+
+.sidebar-link:hover {
+    background-color: #1B2A43;
+    /* Highlight links when hovered */
+    color: #F8FAFC;
+    /* Make hovered text white */
+}
+
+.sidebar-link.active {
+    background-color: #1D3B63;
+    /* Highlight the selected page */
+    color: #60A5FA;
+    /* Apply the blue accent colour */
+    font-weight: 600;
+    /* Make the active link prominent */
+}
+
+.sidebar-icon {
+    width: 20px;
+    /* Keep icon spacing consistent */
+    font-size: 19px;
+    /* Set the icon size */
+    text-align: center;
+    /* Centre each icon */
+}
+
+/* LOWER SIDEBAR */
+
+.sidebar-bottom {
+    margin-top: auto;
+    /* Push the lower content to the bottom */
+    padding-top: 25px;
+    /* Separate it from navigation */
+}
+
+.sidebar-tip-card {
+    background-color: #172841;
+    /* Apply the reminder card background */
+    border: 1px solid #263750;
+    /* Add a subtle border */
+    border-radius: 12px;
+    /* Round the card corners */
+    padding: 18px;
+    /* Add internal spacing */
+    margin-bottom: 24px;
+    /* Separate the card from user details */
+}
+
+.sidebar-tip-icon {
+    color: #60A5FA;
+    /* Apply the blue accent colour */
+    font-size: 24px;
+    /* Set the icon size */
+}
+
+.sidebar-tip-card h3 {
+    color: #F8FAFC;
+    /* Make the heading white */
+    font-size: 14px;
+    /* Set the heading size */
+    margin: 14px 0 8px;
+    /* Add spacing around the heading */
+}
+
+.sidebar-tip-card p {
+    color: #94A3B8;
+    /* Use muted description text */
+    font-size: 12px;
+    /* Set the description size */
+    line-height: 1.6;
+    /* Improve readability */
+}
+
+.sidebar-tip-card a {
+    color: #60A5FA;
+    /* Apply blue link colour */
+    font-size: 12px;
+    /* Set the link size */
+    text-decoration: none;
+    /* Remove the underline */
+}
+
+.sidebar-user {
+    display: flex;
+    /* Enable vertical account layout */
+    flex-direction: column;
+    /* Stack the account name and type */
+    gap: 5px;
+    /* Separate the two lines */
+    padding: 18px 12px;
+    /* Add spacing around the account */
+    border-top: 1px solid #263750;
+    /* Add a divider above the account */
+}
+
+.sidebar-user strong {
+    font-size: 13px;
+    /* Set the username size */
+}
+
+.sidebar-user span {
+    color: #94A3B8;
+    /* Use muted account type text */
+    font-size: 12px;
+    /* Set the account type size */
+}
+
+.sidebar-logout {
+    display: flex;
+    /* Arrange icon and text horizontally */
+    align-items: center;
+    /* Centre them vertically */
+    gap: 12px;
+    /* Separate icon and text */
+    padding: 14px 12px;
+    /* Add clickable spacing */
+    color: #94A3B8;
+    /* Use muted link text */
+    font-size: 14px;
+    /* Set the logout text size */
+    text-decoration: none;
+    /* Remove the underline */
+}
+
+/* MAIN DASHBOARD */
+
+.dashboard-main {
+    flex: 1;
+    /* Fill the space beside the sidebar */
+    min-width: 0;
+    /* Prevent horizontal overflow */
+}
+
+.dashboard-topbar {
+    min-height: 78px;
+    /* Set the top navigation height */
+    display: flex;
+    /* Arrange breadcrumb and actions */
+    align-items: center;
+    /* Centre them vertically */
+    justify-content: space-between;
+    /* Push actions to the right */
+    gap: 20px;
+    /* Separate the two groups */
+    padding: 0 40px;
+    /* Add horizontal spacing */
+    border-bottom: 1px solid #263750;
+    /* Add a subtle bottom divider */
+}
+
+.dashboard-breadcrumb {
+    display: flex;
+    /* Arrange breadcrumb items horizontally */
+    align-items: center;
+    /* Centre them vertically */
+    gap: 12px;
+    /* Separate breadcrumb items */
+    color: #94A3B8;
+    /* Use muted breadcrumb text */
+    font-size: 14px;
+    /* Set the breadcrumb size */
+}
+
+.dashboard-breadcrumb strong {
+    color: #F8FAFC;
+    /* Highlight the current page */
+}
+
+.breadcrumb-divider {
+    color: #64748B;
+    /* Use a subtle separator colour */
+}
+
+.dashboard-top-actions {
+    display: flex;
+    /* Arrange top-right controls horizontally */
+    align-items: center;
+    /* Centre them vertically */
+    gap: 18px;
+    /* Separate the controls */
+}
+
+.workspace-badge {
+    padding: 8px 12px;
+    /* Add spacing inside the badge */
+    border: 1px solid #263750;
+    /* Add a subtle border */
+    border-radius: 8px;
+    /* Round the badge corners */
+    color: #94A3B8;
+    /* Use muted badge text */
+    font-size: 12px;
+    /* Set the badge text size */
+}
+
+.top-icon-button {
+    width: 32px;
+    /* Set the button width */
+    height: 32px;
+    /* Set the button height */
+    background: transparent;
+    /* Remove the background */
+    border: none;
+    /* Remove the border */
+    color: #94A3B8;
+    /* Apply muted icon colour */
+    font-size: 20px;
+    /* Set the icon size */
+    cursor: pointer;
+    /* Show a pointer on hover */
+}
+
+.dashboard-content {
+    max-width: 1500px;
+    /* Prevent excessive content width */
+    margin: 0 auto;
+    /* Centre the content area */
+    padding: 42px 40px 60px;
+    /* Add spacing around dashboard content */
+}
+
+.dashboard-welcome {
+    display: flex;
+    /* Arrange welcome text and button */
+    justify-content: space-between;
+    /* Push the button to the right */
+    align-items: center;
+    /* Align both elements vertically */
+    gap: 20px;
+    /* Add spacing between them */
+}
+
+.dashboard-welcome h1 {
+    color: #F8FAFC;
+    /* Display the heading in white */
+    font-size: 32px;
+    /* Match the Figma heading size */
+    margin: 0 0 12px;
+    /* Add space below the heading */
+}
+
+.dashboard-welcome p {
+    color: #94A3B8;
+    /* Use muted description text */
+    font-size: 14px;
+    /* Set the description size */
+    margin: 0;
+    /* Remove default paragraph margins */
+}
+
+.dashboard-primary-button {
+    display: inline-flex;
+    /* Align button content */
+    align-items: center;
+    /* Centre the button content vertically */
+    justify-content: center;
+    /* Centre the button content horizontally */
+    padding: 14px 22px;
+    /* Add spacing inside the button */
+    background-color: #2563EB;
+    /* Apply the primary blue background */
+    border: none;
+    /* Remove the border */
+    border-radius: 8px;
+    /* Round the button corners */
+    color: #FFFFFF;
+    /* Make the button text white */
+    font-size: 14px;
+    /* Set the button text size */
+    font-weight: 600;
+    /* Make the text prominent */
+    text-decoration: none;
+    /* Remove link underlines */
+    cursor: pointer;
+    /* Show a pointer on hover */
+}
+
+.dashboard-primary-button:hover {
+    background-color: #1D4ED8;
+    /* Darken the button on hover */
+}
+
+.sidebar-link:not(.active) {
+    background-color: transparent;
+    /* Remove highlighting from inactive navigation links */
+}
+
+.sidebar-link:not(.active):hover {
+    background-color: #1B2A43;
+    /* Highlight inactive links only when hovered */
+}
+
+.sidebar-link.active {
+    background-color: #1D3B63;
+    /* Keep the current Dashboard page highlighted */
+    color: #60A5FA;
+    /* Keep the active text blue */
+}
+
+
+.quick-analyser-card,
+.training-progress-card {
+    display: flex;
+    /* Enable flexible content positioning */
+    flex-direction: column;
+    /* Arrange content vertically */
+}
+
+.training-continue-button {
+    margin-top: auto;
+    /* Keep the training button near the bottom */
+}
+
+.quick-analyser-actions {
+    margin-top: auto;
+    /* Keep the analyser actions near the bottom */
+    padding-top: 20px;
+    /* Maintain spacing above the actions */
+}
+
+#quick-analysis-message {
+    font-size: 13px;
+    /* Set the feedback text size */
+    line-height: 1.5;
+    /* Improve readability */
+}
+
+#quick-analysis-message:empty {
+    display: none;
+    /* Hide the message when no result exists */
+}
+
+.analysis-message-error {
+    color: #FB7185;
+    /* Display validation errors in red */
+    margin-top: 14px;
+    /* Separate the error from the controls */
+}
+
+.analysis-message-demo {
+    color: #93C5FD;
+    /* Display mock results in blue */
+    margin-top: 14px;
+    /* Separate the result from the controls */
+}
+
+@media (max-width: 1100px) {
+    .dashboard-workspace {
+        grid-template-columns: 1fr;
+        /* Stack panels on narrower screens */
+    }
+}
+
+/* Keep the progress bar separate from the text below */
+.training-progress-track {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+/* Display the latest assessment result */
+.training-next-module {
+    display: block;
+    position: static;
+    color: #F8FAFC;
+    margin: 16px 0;
+    font-size: 13px;
+}
+
+/* Display the Continue Training button below the progress bar */
+.training-continue-button {
+    display: block;
+    position: static;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    padding: 13px;
+    margin-top: 16px;
+    color: #F8FAFC;
+    background-color: #1E293B;
+    border: 1px solid #263750;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+}

@@ -1,0 +1,535 @@
+.login-page {
+    /* Apply styling only to the Login page */
+    min-height: 100vh;
+    /* Make the page at least as tall as the browser window */
+    background-color: #0B1120;
+    /* Set the dark navy background */
+    color: #F8FAFC;
+    /* Set the default text colour to white */
+}
+
+.login-layout {
+    /* Create the two-column Login layout */
+    display: grid;
+    /* Enable CSS Grid */
+    grid-template-columns: 48% 52%;
+    /* Give 48% width to the left and 52% to the right */
+    min-height: calc(100vh - 140px);
+    /* Fill the available height below the header and footer */
+}
+
+.login-info {
+    /* Style the left information panel */
+    background-color: #131F33;
+    /* Use the lighter navy colour from Figma */
+    padding: 80px 65px;
+    /* Add spacing inside the panel */
+    display: flex;
+    /* Enable flexible positioning */
+    flex-direction: column;
+    /* Arrange the content vertically */
+    justify-content: center;
+    /* Centre the content vertically */
+}
+
+.login-form-section {
+    /* Style the right Login form panel */
+    display: flex;
+    /* Enable flexible positioning */
+    align-items: center;
+    /* Centre the form vertically */
+    justify-content: center;
+    /* Centre the form horizontally */
+    padding: 60px;
+    /* Add spacing around the form */
+}
+
+.login-info h1 {
+    /* Style the main heading on the left */
+    font-size: 46px;
+    /* Make the heading large and prominent */
+    font-weight: 700;
+    /* Use bold text */
+    line-height: 1.3;
+    /* Set spacing between heading lines */
+    margin-bottom: 30px;
+    /* Add space below the heading */
+}
+
+.login-info p {
+    /* Style paragraphs inside the left panel */
+    font-size: 18px;
+    /* Set a readable text size */
+    color: #94A3B8;
+    /* Use muted grey-blue text */
+    line-height: 1.6;
+    /* Improve readability */
+}
+
+.login-shield {
+    /* Style the shield icon container */
+    width: 80px;
+    /* Set the icon container width */
+    height: 80px;
+    /* Set the icon container height */
+    background-color: #1D3B63;
+    /* Add a blue background */
+    border-radius: 20px;
+    /* Round the corners */
+    display: flex;
+    /* Enable flexible positioning */
+    align-items: center;
+    /* Centre the icon vertically */
+    justify-content: center;
+    /* Centre the icon horizontally */
+    margin-bottom: 35px;
+    /* Add space below the icon */
+    font-size: 36px;
+    /* Set the icon size */
+}
+
+.login-tips {
+    /* Style the security tips container */
+    background-color: #131F33;
+    /* Use the dark card background */
+    border: 1px solid #263750;
+    /* Add a subtle border */
+    border-radius: 12px;
+    /* Round the card corners */
+    padding: 25px;
+    /* Add internal spacing */
+    margin-top: 35px;
+    /* Separate the tips from the introduction */
+}
+
+.login-tips h3 {
+    /* Style the security tips heading */
+    font-size: 13px;
+    /* Keep the heading compact */
+    color: #60A5FA;
+    /* Use light blue text */
+    margin-bottom: 20px;
+    /* Add spacing below the heading */
+}
+
+.login-tips li {
+    /* Style each security tip */
+    list-style: none;
+    /* Remove default bullet points */
+    color: #94A3B8;
+    /* Use muted text */
+    margin-bottom: 16px;
+    /* Separate the tips vertically */
+    font-size: 14px;
+    /* Set the tip text size */
+}
+
+
+/* Right-hand login form container */
+.login-form-section {
+    display: flex;
+    /* Enable flexible positioning */
+    align-items: center;
+    /* Centre the form vertically */
+    justify-content: center;
+    /* Centre the form horizontally */
+    padding: 50px;
+    /* Add spacing around the form */
+    background-color: #0B1120;
+    /* Apply the dark navy background */
+}
+
+/* Control the width of the login form */
+.login-form-container {
+    width: 100%;
+    /* Allow the form to use available space */
+    max-width: 440px;
+    /* Prevent the form becoming too wide */
+}
+
+/* Style the Welcome back heading */
+.login-form-container h2 {
+    font-size: 32px;
+    /* Make the heading prominent */
+    color: #F8FAFC;
+    /* Set the text colour to white */
+    margin: 0 0 12px;
+    /* Add spacing below the heading */
+}
+
+/* Style the description below the heading */
+.login-subtitle {
+    font-size: 15px;
+    /* Set a readable text size */
+    color: #94A3B8;
+    /* Apply muted grey text */
+    margin-bottom: 35px;
+    /* Separate the description from the form */
+}
+
+/* Arrange form fields vertically */
+#login-form {
+    display: flex;
+    /* Enable flexible layout */
+    flex-direction: column;
+    /* Stack the fields vertically */
+    gap: 12px;
+    /* Add spacing between form elements */
+}
+
+/* Style the email and password labels */
+#login-form label {
+    font-size: 14px;
+    /* Set the label text size */
+    color: #F8FAFC;
+    /* Use white text */
+    font-weight: 500;
+    /* Make labels slightly bolder */
+}
+
+/* Style the email and password inputs */
+#login-form input[type="email"],
+#login-form input[type="password"],
+#login-form .password-field input[type="text"] {
+    width: 100%;
+    /* Make inputs fill the form width */
+    padding: 15px;
+    /* Add space inside the input fields */
+    background-color: #111C30;
+    /* Apply the dark input background */
+    border: 1px solid #26354A;
+    /* Add a subtle border */
+    border-radius: 8px;
+    /* Round the input corners */
+    color: #F8FAFC;
+    /* Make typed text white */
+    font-size: 14px;
+    /* Set the input text size */
+    box-sizing: border-box;
+    /* Include padding within the width */
+}
+
+/* Highlight an input when selected */
+#login-form input:focus {
+    outline: none;
+    /* Remove the browser's default outline */
+    border-color: #3B82F6;
+    /* Highlight the selected field in blue */
+}
+
+/* Position the password visibility button */
+.password-field {
+    position: relative;
+    /* Allow positioning inside this container */
+}
+
+/* Style the password visibility button */
+.password-toggle {
+    position: absolute;
+    /* Position the button over the password field */
+    right: 12px;
+    /* Place it near the right edge */
+    top: 50%;
+    /* Move it halfway down the field */
+    transform: translateY(-50%);
+    /* Centre it vertically */
+    background: none;
+    /* Remove the button background */
+    border: none;
+    /* Remove the button border */
+    color: #94A3B8;
+    /* Apply muted icon colour */
+    cursor: pointer;
+    /* Show a pointer when hovered */
+}
+
+/* Arrange Remember me and Forgot password */
+.login-options {
+    display: flex;
+    /* Position both options horizontally */
+    justify-content: space-between;
+    /* Push them to opposite sides */
+    align-items: center;
+    /* Align them vertically */
+    margin: 10px 0;
+    /* Add vertical spacing */
+}
+
+/* Arrange the checkbox and its text */
+.remember-option {
+    display: flex;
+    /* Position the checkbox beside the text */
+    align-items: center;
+    /* Centre them vertically */
+    gap: 8px;
+    /* Add space between checkbox and text */
+}
+
+/* Style the Forgot password link */
+.forgot-password {
+    color: #60A5FA;
+    /* Apply the blue accent colour */
+    font-size: 13px;
+    /* Set the link size */
+    text-decoration: none;
+    /* Remove the underline */
+}
+
+/* Style the Login button */
+.login-submit {
+    width: 100%;
+    /* Make the button fill the form width */
+    padding: 15px;
+    /* Add internal spacing */
+    background-color: #3B82F6;
+    /* Apply the primary blue background */
+    color: #FFFFFF;
+    /* Set the button text to white */
+    border: none;
+    /* Remove the default button border */
+    border-radius: 8px;
+    /* Round the button corners */
+    font-size: 16px;
+    /* Set the button text size */
+    font-weight: 600;
+    /* Make the button text bold */
+    cursor: pointer;
+    /* Show a pointer on hover */
+}
+
+/* Change the Login button colour on hover */
+.login-submit:hover {
+    background-color: #2563EB;
+    /* Use a darker blue when hovered */
+}
+
+/* Style the registration link below the form */
+.login-register {
+    text-align: center;
+    /* Centre the registration message */
+    color: #94A3B8;
+    /* Use muted text */
+    margin-top: 25px;
+    /* Add spacing above */
+}
+
+/* Highlight the Register link */
+.login-register a {
+    color: #60A5FA;
+    /* Apply blue link colour */
+    text-decoration: none;
+    /* Remove the underline */
+}
+
+/* Style the security message below the form */
+.login-security-note {
+    text-align: center;
+    /* Centre the security message */
+    color: #64748B;
+    /* Use a subtle grey colour */
+    font-size: 12px;
+    /* Keep the text small */
+    margin-top: 30px;
+    /* Add spacing above */
+}
+
+
+.login-header {
+    display: flex;
+    /* Arrange the logo and home link horizontally */
+    justify-content: space-between;
+    /* Position the logo left and link right */
+    align-items: center;
+    /* Centre both items vertically */
+    padding: 20px 60px;
+    /* Add spacing around the header */
+    background-color: #0B1120;
+    /* Apply the dark navy background */
+    border-bottom: 1px solid #26354A;
+    /* Add a subtle divider */
+}
+
+.login-brand {
+    display: flex;
+    /* Arrange the icon and website name side by side */
+    align-items: center;
+    /* Centre the icon and text vertically */
+    gap: 12px;
+    /* Add spacing between the icon and name */
+    color: #F8FAFC;
+    /* Set the brand text to white */
+    font-size: 22px;
+    /* Set the brand text size */
+    font-weight: bold;
+    /* Make the brand text bold */
+    text-decoration: none;
+    /* Remove the link underline */
+}
+
+.login-brand-icon {
+    display: flex;
+    /* Enable icon alignment */
+    align-items: center;
+    /* Centre the icon vertically */
+    justify-content: center;
+    /* Centre the icon horizontally */
+    width: 34px;
+    /* Set the icon width */
+    height: 34px;
+    /* Set the icon height */
+    background-color: #3B82F6;
+    /* Apply the blue background */
+    border-radius: 8px;
+    /* Round the icon corners */
+    color: #FFFFFF;
+    /* Make the icon white */
+}
+
+.back-home {
+    color: #94A3B8;
+    /* Use muted text for the home link */
+    font-size: 14px;
+    /* Set the link text size */
+    text-decoration: none;
+    /* Remove the default underline */
+}
+
+.back-home:hover {
+    color: #F8FAFC;
+    /* Make the link white when hovered */
+}
+
+.login-footer {
+    display: flex;
+    /* Arrange copyright and links horizontally */
+    justify-content: space-between;
+    /* Push copyright left and links right */
+    align-items: center;
+    /* Centre the content vertically */
+    padding: 22px 60px;
+    /* Add spacing inside the footer */
+    border-top: 1px solid #26354A;
+    /* Add a subtle top border */
+    background-color: #0B1120;
+    /* Match the page background */
+}
+
+.login-footer p {
+    color: #94A3B8;
+    /* Use muted copyright text */
+    font-size: 13px;
+    /* Keep the copyright text small */
+    margin: 0;
+    /* Remove default paragraph margins */
+}
+
+.login-footer nav {
+    display: flex;
+    /* Arrange footer links horizontally */
+    gap: 15px;
+    /* Add space between the links */
+    align-items: center;
+    /* Centre the links vertically */
+}
+
+.login-footer a,
+.login-footer span {
+    color: #94A3B8;
+    /* Use muted text for footer links */
+    font-size: 13px;
+    /* Set the footer link size */
+    text-decoration: none;
+    /* Remove link underlines */
+}
+
+.login-footer a:hover {
+    color: #3B82F6;
+    /* Highlight footer links when hovered */
+}
+
+.tips-label {
+    display: block;
+    /* Place the tips heading on its own line */
+    color: #60A5FA;
+    /* Apply the blue accent colour */
+    font-size: 12px;
+    /* Keep the heading compact */
+    font-weight: bold;
+    /* Make the heading stand out */
+    margin-bottom: 18px;
+    /* Add spacing below the heading */
+}
+
+.login-tips p {
+    display: flex;
+    /* Position each checkmark beside its text */
+    align-items: center;
+    /* Align the checkmark vertically */
+    gap: 12px;
+    /* Add spacing between the checkmark and text */
+    font-size: 14px;
+    /* Set the security tip text size */
+    margin: 0 0 14px;
+    /* Add space between tips */
+}
+
+.tip-check {
+    color: #10B981;
+    /* Make the checkmarks green */
+    font-weight: bold;
+    /* Make the checkmarks prominent */
+}
+
+.login-page {
+    /* Control the overall Login page */
+    margin: 0;
+    /* Remove the browser's default outer margin */
+    display: flex;
+    /* Enable vertical page layout */
+    flex-direction: column;
+    /* Stack header, content and footer */
+}
+
+.login-layout {
+    /* Control the two-column section */
+    display: grid;
+    /* Keep both panels side by side */
+    grid-template-columns: 48% 52%;
+    /* Match the Figma column proportions */
+    flex: 1;
+    /* Fill the space between header and footer */
+    min-height: 0;
+    /* Allow the layout to fit the viewport */
+}
+
+.login-info {
+    /* Adjust the left information panel */
+    margin: 0;
+    /* Remove unwanted outer spacing */
+    padding: 65px;
+    /* Match the Figma content spacing */
+    box-sizing: border-box;
+    /* Keep padding inside the panel width */
+}
+
+.login-form-section {
+    /* Adjust the right form panel */
+    box-sizing: border-box;
+    /* Prevent padding from increasing its width */
+}
+
+#login-message {
+    color: #ef4444;
+    /* Red error message */
+    font-size: 14px;
+    /* Readable text */
+    font-weight: 500;
+    /* Make warning noticeable */
+    margin: 0 0 12px;
+    /* Space between warning and Login button */
+}
+
+#login-message:empty {
+    display: none;
+    /* Hide when there is no error */
+}

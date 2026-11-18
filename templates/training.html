@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishMirror | Training Progress</title>
+
+    <!-- Shared dashboard styling -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <!-- Training page styling -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/training.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}"> <!-- CSRF token for JavaScript -->
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+
+            <a href="{{ url_for('home') }}" class="sidebar-brand">
+                <span class="sidebar-brand-icon">✓</span>
+                <span>PhishMirror</span>
+            </a>
+
+            <nav class="sidebar-navigation" aria-label="Workspace navigation">
+
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <a href="{{ url_for('dashboard_page') }}" class="sidebar-link">
+                    <span class="sidebar-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="{{ url_for('analyser_page') }}" class="sidebar-link">
+                    <span class="sidebar-icon">▣</span>
+                    <span>Email Analyser</span>
+                </a>
+
+                <a href="{{ url_for('history_page') }}" class="sidebar-link">
+                    <span class="sidebar-icon">◷</span>
+                    <span>Analysis History</span>
+                </a>
+
+                <a href="{{ url_for('simulation_page') }}" class="sidebar-link">
+                    <span class="sidebar-icon">◎</span>
+                    <span>Phishing Simulation</span>
+                </a>
+
+                <a href="{{ url_for('training_page') }}" class="sidebar-link active" aria-current="page">
+                    <span class="sidebar-icon">▤</span>
+                    <span>Training Progress</span>
+                </a>
+
+            </nav>
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-tip-card">
+                    <span class="sidebar-tip-icon">⬡</span>
+                    <h3>Stay one step ahead</h3>
+                    <p>A little practice goes a long way.</p>
+
+                    <a href="{{ url_for('simulation_page') }}">
+                        Continue learning →
+                    </a>
+                </div>
+
+                <!-- Logged-in user -->
+                <div class="sidebar-user">
+                    <strong>{{ username }}</strong>
+                    <span>Student account</span>
+                </div>
+
+                <!-- Logout handled by main.js -->
+                <a href="#" class="sidebar-logout" id="logout-btn">
+                    <span>⇥</span>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- TOP BAR -->
+            <header class="dashboard-topbar">
+
+                <div class="dashboard-breadcrumb">
+                    <span>Workspace</span>
+                    <span class="breadcrumb-divider">›</span>
+                    <strong>Training Progress</strong>
+                </div>
+
+                <div class="dashboard-top-actions">
+                    <span class="workspace-badge">{{ username }}</span> <!-- Display logged-in username -->
+                    </span>
+
+                    <button type="button" class="top-icon-button" aria-label="Help">?</button>
+
+                    <button type="button" class="top-icon-button" aria-label="Notifications">♧</button>
+                </div>
+
+            </header>
+
+
+            <div class="dashboard-content">
+
+                <!-- PAGE HEADING -->
+                <section class="training-heading">
+
+                    <h1>Training Progress</h1>
+
+                    <p>
+                        Track your phishing awareness,
+                        completed simulations and assessment results.
+                    </p>
+
+                </section>
+
+
+                <!-- TRAINING STATISTICS -->
+                <section class="training-stats" aria-label="Training statistics">
+
+                    <!-- Awareness score -->
+                    <article class="training-stat-card">
+
+                        <div class="training-stat-label">
+                            <span class="stat-icon green">⬡</span>
+                            <span>Awareness score</span>
+                        </div>
+
+                        <h2 id="awareness-score">—</h2>
+
+                        <p>
+                            Correct answers in your latest assessment
+                        </p>
+
+                    </article>
+
+
+                    <!-- Completed simulations -->
+                    <article class="training-stat-card">
+
+                        <div class="training-stat-label">
+                            <span class="stat-icon blue">▤</span>
+                            <span>Simulations completed</span>
+                        </div>
+
+                        <h2 id="modules-completed">—</h2>
+
+                        <p>
+                            Completed phishing assessments
+                        </p>
+
+                    </article>
+
+
+                    <!-- Latest weighted score -->
+                    <article class="training-stat-card">
+
+                        <div class="training-stat-label">
+                            <span class="stat-icon blue">◷</span>
+                            <span>Latest score</span>
+                        </div>
+
+                        <h2 id="training-time">—</h2>
+
+                        <p>
+                            Weighted adaptive training score
+                        </p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- START NEW SIMULATION -->
+                <section class="training-resume" id="resume-section">
+
+                    <span class="resume-icon">↗</span>
+
+                    <div class="resume-content">
+
+                        <span class="resume-eyebrow">
+                            CONTINUE LEARNING
+                        </span>
+
+                        <h2>
+                            Improve your phishing awareness
+                        </h2>
+
+                        <p>
+                            Complete another 10-question adaptive
+                            phishing simulation to improve your score.
+                        </p>
+
+                    </div>
+
+                    <a href="{{ url_for('simulation_page') }}" class="resume-button">
+                        Start New Simulation
+                    </a>
+
+                </section>
+
+
+                <!-- ASSESSMENT HISTORY -->
+                <section class="learning-section" aria-label="Assessment history">
+
+                    <div class="learning-header">
+
+                        <h2>Assessment History</h2>
+
+                        <span>
+                            Your completed phishing simulations
+                        </span>
+
+                    </div>
+
+                    <!-- Populated dynamically by training.js -->
+                    <div id="assessment-history" class="learning-grid" aria-live="polite">
+
+                        <p>Loading assessment history...</p>
+
+                    </div>
+
+                    <p class="adaptive-note">
+                        Your results are saved automatically
+                        after completing each simulation.
+                    </p>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- Training progress API integration -->
+    <script src="{{ url_for('static', filename='js/training.js') }}" defer></script>
+
+    <!-- Shared logout functionality -->
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+
+</body>
+
+</html>

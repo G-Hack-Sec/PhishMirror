@@ -1,0 +1,79 @@
+
+.register-page .login-info h1 {
+    font-size: 42px;                         /* Match the large Figma heading */
+    line-height: 1.4;                        /* Space the heading across two lines */
+}
+
+.register-page .login-form-container {
+    max-width: 440px;                        /* Match the Figma registration form width */
+}
+
+.register-page #register-form {
+    display: flex;                          /* Enable flexible form layout */
+    flex-direction: column;                 /* Stack all form elements vertically */
+    gap: 12px;                              /* Add consistent spacing between elements */
+}
+
+.register-page #register-form label {
+    color: #F8FAFC;                         /* Use white text for field labels */
+    font-size: 14px;                        /* Set the label size */
+    font-weight: 500;                       /* Make labels slightly bolder */
+}
+
+.register-page #register-form input[type="text"],
+.register-page #register-form input[type="email"],
+.register-page #register-form input[type="password"] {
+    width: 100%;                            /* Fill the available form width */
+    padding: 15px;                          /* Add space inside each input */
+    background-color: #0B1120;             /* Match the Figma input background */
+    border: 1px solid #26354A;             /* Add a subtle input border */
+    border-radius: 8px;                     /* Round the input corners */
+    color: #F8FAFC;                         /* Display entered text in white */
+    font-size: 14px;                        /* Set the input text size */
+    box-sizing: border-box;                 /* Include padding within the width */
+}
+
+.register-page #register-form input:focus {
+    outline: none;                          /* Remove the default browser outline */
+    border-color: #3B82F6;                 /* Highlight the selected field in blue */
+}
+
+.register-page .password-field {
+    position: relative;                     /* Position the visibility button inside the field */
+}
+
+.register-page .password-toggle {
+    position: absolute;                     /* Position the button over the password input */
+    top: 50%;                               /* Move it halfway down the field */
+    right: 14px;                            /* Position it near the right edge */
+    transform: translateY(-50%);           /* Centre the button vertically */
+    background: none;                       /* Remove the button background */
+    border: none;                           /* Remove the button border */
+    color: #94A3B8;                         /* Apply muted icon colour */
+    cursor: pointer;                        /* Show a pointer when hovered */
+}
+
+.register-page .register-password-hint {
+    color: #94A3B8;                         /* Use muted text for password guidance */
+    font-size: 12px;                        /* Keep the guidance compact */
+    margin: 8px 0 12px;                     /* Add spacing around the guidance */
+}
+
+.register-page .register-terms {
+    color: #94A3B8;                         /* Use muted text for the registration notice */
+    font-size: 12px;                        /* Keep the notice compact */
+    line-height: 1.5;                       /* Improve readability */
+    margin: 0 0 10px;                       /* Add spacing before the Register button */
+}
+
+.register-page .login-submit {
+    margin-top: 0;                          /* Keep the Register button aligned with the form */
+}
+
+.register-page .login-register {
+    margin-top: 22px;                       /* Separate the Login link from the Register button */
+}
+
+.register-page .login-security-note {
+    margin-top: 28px;                       /* Add spacing above the security message */
+}
