@@ -2,327 +2,301 @@
 
 **Phishing Detection and Adaptive Cybersecurity Awareness Training Platform**
 
-PhishMirror is a university group software development project designed to help users identify phishing emails and improve their cybersecurity awareness through interactive training.
+PhishMirror is a university group software development project designed to help users recognise suspicious emails and improve their cybersecurity awareness through interactive, adaptive training.
+
+The application combines rule-based phishing detection with practical training scenarios. Users can analyse emails, review suspicious indicators, receive security advice and practise identifying phishing attempts.
 
 ## Project Features
 
-- Phishing email analysis using pasted text or uploaded `.eml` files.
-- Detection of suspicious senders, URLs and phishing language.
-- Explainable phishing risk scores and security advice.
-- Interactive phishing awareness training scenarios.
-- Adaptive training based on user performance.
-- User authentication and analysis history.
+### 1. Phishing Email Detection
+- Analyse pasted email text or uploaded `.eml` files.
+- Extract email content, sender information and URLs.
+- Identify suspicious keywords, URLs, IP-based links and misleading hyperlinks.
+- Provide explainable detection results and security advice.
+- Save analysis results to a user-specific history.
+
+### 2. Adaptive Cybersecurity Training
+- Interactive phishing awareness scenarios.
+- A question-based training session.
+- Adaptive difficulty based on user performance.
+- Scoring, feedback and explanations.
+- Training progress recorded in SQLite.
+- Personalised learning based on performance.
+
+### 3. User Management
+- User registration and login.
+- Secure password hashing.
+- Flask session-based authentication.
+- CSRF protection.
+- Protected application routes and user-specific records.
 
 ## Technology Stack
 
-- **Backend:** Python, Flask
-- **Database:** SQLite
-- **Frontend:** HTML, CSS, JavaScript
-- **Version Control:** Git and GitHub
+| Component | Technology |
+|---|---|
+| Backend | Python, Flask |
+| Database | SQLite, Flask-SQLAlchemy |
+| Frontend | HTML, CSS, JavaScript |
+| Email parsing | Python, BeautifulSoup |
+| Authentication | Flask sessions, Werkzeug |
+| Security | CSRF protection, password hashing |
+| Testing | pytest |
+| Version control | Git and GitHub |
 
 ## Project Structure
 
 ```text
 PhishMirror/
-├── adaptive/          # Adaptive scoring and training logic
-├── simulation/        # Phishing simulation scenarios
+├── detection/
+│   ├── __init__.py
+│   ├── analyser.py
+│   └── parser.py
+├── training/
+│   ├── __init__.py
+│   ├── scenarios.json
+│   └── training.py
 ├── static/
-│   ├── css/           # Stylesheets
-│   └── js/            # Frontend JavaScript
-├── templates/         # Flask HTML templates
-├── detection/         # Email parsing and phishing detection
-├── app.py             # Flask application
-├── auth.py            # Authentication
-├── models.py          # Database models
-├── requirements.txt   # Python dependencies
-└── README.md          # Project documentation
+│   ├── css/
+│   ├── images/
+│   └── js/
+├── templates/
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   ├── dashboard.html
+│   ├── analyser.html
+│   ├── history.html
+│   ├── simulation.html
+│   └── training.html
+├── tests/
+│   └── test_*.py
+├── app.py
+├── auth.py
+├── models.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-Some backend files currently exist only on the `backend-G` branch and will be integrated into `main` later.
+The application uses a modular structure to separate authentication, email analysis, training logic, frontend presentation and automated testing.
 
+## How PhishMirror Works
 
-## SQLite Database Schema
+### Email Analysis
 
-PhishMirror uses SQLite and Flask-SQLAlchemy to manage user accounts, store phishing analysis results and track users' progress during cybersecurity awareness training.
+1. The user logs in and submits email text or uploads an `.eml` file.
+2. The parser extracts the email content and relevant indicators.
+3. The analyser checks for suspicious language and URL characteristics.
+4. The application returns detection results and security advice.
+5. The analysis is recorded in the user's history.
 
-The database currently contains three tables:
+PhishMirror uses **rule-based detection**, not a trained machine-learning model. Its results are intended to support phishing awareness rather than guarantee that an email is safe or malicious.
 
-- **User:** Stores registered users and their login details.
-- **AnalysisHistory:** Stores phishing email analysis results.
-- **TrainingProgress:** Records users' training scores and completed scenarios.
+### Adaptive Training
 
-All three tables have been created and verified. The TrainingProgress table is ready for integration with the adaptive scoring component.
+1. The user starts a phishing awareness session.
+2. The application presents phishing-related questions and scenarios.
+3. Answers are evaluated and scored.
+4. Difficulty adjusts according to performance.
+5. Feedback explains the correct answers.
+6. Training results are stored in the database.
 
-### 1. Database Structure
+The training system includes 30 scenarios in its scenario dataset and supports 10-question training sessions.
 
-The diagram below shows how the three tables are connected.
+## SQLite Database
+
+PhishMirror uses SQLite with Flask-SQLAlchemy to store user accounts, email analysis history and training progress.
+
+### Database Tables
+
+| Table | Purpose |
+|---|---|
+| `user` | Stores registered users and password hashes |
+| `analysis_history` | Records email analysis results |
+| `training_progress` | Stores training scores and completion information |
+
+### Database Relationships
 
 ```text
-                         PHISHMIRROR
-                        SQLite Database
-                               |
-                       +-----------------+
-                       |      USER       |
-                       +-----------------+
-                       | id (PK)         |
-                       | username        |
-                       | email           |
-                       | password_hash   |
-                       +-----------------+
-                               |
-                         One-to-Many
-                               |
-                 +-------------+-------------+
-                 |                           |
-                 v                           v
-       +----------------------+    +----------------------+
-       |   ANALYSIS_HISTORY   |    |   TRAINING_PROGRESS  |
-       +----------------------+    +----------------------+
-       | id (PK)              |    | id (PK)              |
-       | user_id (FK)         |    | user_id (FK)         |
-       | suspicious           |    | scenario_id          |
-       | keyword_count        |    | score                |
-       | suspicious_url_count |    | max_score            |
-       | misleading_link_count|    | completed_at         |
-       | analysed_at          |    +----------------------+
-       +----------------------+
+                 USER
+                   |
+          +--------+--------+
+          |                 |
+          v                 v
+   ANALYSIS_HISTORY   TRAINING_PROGRESS
 ```
 
-**Key:**
+One user can have multiple analysis records and multiple training records.
 
-- **PK (Primary Key):** A unique ID for each record.
-- **FK (Foreign Key):** Connects a record to another table.
-- **One-to-Many (1:N):** One user can have several analysis or training records.
-
-### 2. Database Tables
-
-#### 2.1 User Table (`user`)
-
-This table stores user account details and supports the registration and login system.
-
-| Column | Data Type | Description |
-|---|---|---|
-| `id` | Integer | Unique user ID (Primary Key) |
-| `username` | String(80) | Unique username, required |
-| `email` | String(120) | Unique email address, required |
-| `password_hash` | String(255) | Hashed password, required |
-
-Passwords are stored as hashes rather than plain text to help protect user credentials.
-
-#### 2.2 Analysis History Table (`analysis_history`)
-
-This table keeps a record of phishing emails analysed by users. Each record is linked to the user who carried out the analysis.
-
-| Column | Data Type | Description |
-|---|---|---|
-| `id` | Integer | Unique analysis ID |
-| `user_id` | Integer | Links the analysis to a user |
-| `suspicious` | Boolean | Indicates whether suspicious indicators were detected |
-| `keyword_count` | Integer | Number of suspicious keywords found |
-| `suspicious_url_count` | Integer | Number of suspicious URLs found |
-| `misleading_link_count` | Integer | Number of misleading links found |
-| `analysed_at` | DateTime | Date and time of analysis |
-
-This allows users to view their previous phishing analysis results through the history feature.
-
-#### 2.3 Training Progress Table (`training_progress`)
-
-This table records users' performance when completing phishing awareness training scenarios.
-
-| Column | Data Type | Description |
-|---|---|---|
-| `id` | Integer | Unique training record ID |
-| `user_id` | Integer | Links the result to a user |
-| `scenario_id` | String(100) | Identifies the training scenario |
-| `score` | Integer | Score achieved |
-| `max_score` | Integer | Maximum possible score |
-| `completed_at` | DateTime | Date and time the training was completed |
-
-The table has been created, but it hasn't yet been connected to the adaptive scoring system being developed by Laximan.
-
-### 3. Database Relationships
-
-The tables are linked using foreign keys.
-
-**User and AnalysisHistory (1:N)**
-
-One user can analyse several phishing emails. Each analysis is stored as a separate record and linked to that user's account through `user_id`.
-
-**User and TrainingProgress (1:N)**
-
-One user can complete several training scenarios. Each completed scenario will have its own record containing the user's score and completion time.
-
-These relationships allow PhishMirror to keep each user's analysis history and training progress separate.
-
-### 4. Database Implementation
-
-The database was developed using the following technologies:
-
-| Technology | Purpose |
-|---|---|
-| SQLite | Stores the application data |
-| Flask-SQLAlchemy | Defines and manages database models |
-| Python | Handles backend functionality |
-| Flask | Connects the database to the web application |
-
-The database models are written in `models.py`, which is available on the `backend-G` branch.
-
-The SQLite database is stored locally at:
-
-`instance/phishmirror.db`
-
-When adding the TrainingProgress model, I used `db.create_all()` to create the new table without changing the existing User and AnalysisHistory tables.
-
-I also created a database backup before making the changes.
-
-The database files are kept locally and are not uploaded to GitHub.
-
-### 5. Database Testing and Verification
-
-After creating the TrainingProgress model, I checked that it could be imported successfully and confirmed that all three tables existed in SQLite.
-
-I then ran the existing backend tests to make sure the changes hadn't affected the application.
-
-**Checks completed:**
-
-- Verified the User table.
-- Verified the AnalysisHistory table.
-- Created and verified the TrainingProgress table.
-- Checked that all three database models imported correctly.
-- Backed up the existing database before making changes.
-- Confirmed that Flask could connect to SQLite.
-- Ran the existing automated backend tests.
-- Committed and pushed the updated `models.py` to GitHub.
-
-**Test results:**
-
-| Test Category | Result |
-|---|---|
-| Email parser | Passed |
-| Phishing analyser | Passed |
-| Backend API | Passed |
-| **Total** | **15 tests passed** |
-
-All 15 existing tests passed after adding the new database model. This confirms that the changes haven't affected the functionality covered by those tests.
-
-The TrainingProgress feature still needs its own functional tests once the adaptive scoring component is connected.
-
-### 6. Current Progress and Next Steps
-
-**Task 1.3.2 – Design SQLite Database Schema: Completed**
-
-The three database tables have been designed, created and verified.
-
-The User and AnalysisHistory tables are already used by the backend for authentication and phishing analysis history.
-
-The TrainingProgress table is also in place, but it still needs to be connected to Laximan's adaptive scoring component.
-
-The remaining work includes:
-
-- Connecting the adaptive scoring system to TrainingProgress.
-- Saving users' training results in the database.
-- Allowing users to view their training progress.
-- Testing the training functionality once it has been integrated.
-- Adding any extra fields needed for tracking users' weaknesses and personalised training.
-
-The database structure is now ready for the next stage of development. Any additional changes will be made as the remaining components are integrated.
-
-
-## Team Responsibilities
-
-| Team Member | Responsibility | GitHub Branch |
-|---|---|---|
-| G-Hack | Backend development and integration | `backend-G` |
-| Jackie & Rawlings | Frontend HTML, CSS and JavaScript | `frontend-Jackie-Rolly` |
-| Eunice | Phishing simulations | `simulations-Eunice` |
-| Laximan | Adaptive scoring and training | `adaptive-developer-Laximan` |
-| Claudia | Project coordination and documentation | `documentation-Claudia` |
-
-## GitHub Collaboration Guidelines
-
-1. Clone the shared PhishMirror repository.
-2. Switch to your assigned development branch.
-3. Pull the latest changes before starting work.
-4. Save your files in the appropriate project folders.
-5. Commit and push your changes to your assigned branch.
-6. Use pull requests to integrate completed work into `main`.
-7. Do not commit passwords, API keys, `.env` files or local databases.
-
-### Common Git Commands
-
-```bash
-git fetch origin
-git switch YOUR-BRANCH-NAME
-git pull --ff-only origin YOUR-BRANCH-NAME
-git status
-git add PATH-TO-YOUR-FILES
-git commit -m "Describe your changes"
-git push origin YOUR-BRANCH-NAME
-```
+Database models are defined in `models.py`. Local database files are excluded from GitHub.
 
 ## Running PhishMirror Locally
 
 ### Requirements
+
 - Python 3.11 or later
 - Git
 - VS Code or another code editor
 
-### Setup
+### 1. Clone the Repository
 
-1. Clone the repository and open the PhishMirror folder.
-2. Create a virtual environment:
+```powershell
+git clone https://github.com/G-Hack-Sec/PhishMirror.git
+cd PhishMirror
+```
 
-   ```powershell
-   python -m venv .venv
-   ```
+### 2. Create a Virtual Environment
 
-3. Activate the virtual environment on Windows:
+```powershell
+python -m venv .venv
+```
 
-   ```powershell
-   .\.venv\Scripts\Activate.ps1
-   ```
+Activate it on Windows:
 
-4. Install dependencies:
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-   ```powershell
-   python -m pip install -r requirements.txt
-   ```
+### 3. Install Dependencies
 
-5. Create a `.env` file in the project root and generate a unique secret key:
+```powershell
+python -m pip install -r requirements.txt
+```
 
-   ```powershell
-   $secret = python -c "import secrets; print(secrets.token_hex(32))"
-   Set-Content -Path .env -Value "SECRET_KEY=$secret"
-   ```
+### 4. Configure the Secret Key
 
-6. Start the Flask application:
+PhishMirror uses a Flask `SECRET_KEY` to sign session cookies.
 
-   ```powershell
-   python app.py
-   ```
+Generate a unique key and create a local `.env` file:
 
-7. Open the local address displayed in the terminal, normally `http://127.0.0.1:5000`.
+```powershell
+$secret = python -c "import secrets; print(secrets.token_hex(32))"
+Set-Content -Path .env -Value "SECRET_KEY=$secret"
+```
 
-### Running Tests
+The application loads the key automatically using `python-dotenv`.
 
-Install pytest if necessary:
+**Never upload your `.env` file or share your secret key.**
+
+The repository includes `.env.example` as a configuration template.
+
+### 5. Start the Application
+
+```powershell
+python app.py
+```
+
+Open the local address displayed in the terminal, normally:
+
+`http://127.0.0.1:5000`
+
+PhishMirror currently runs as a local development application and is not configured for public production deployment.
+
+## Testing and Verification
+
+PhishMirror uses pytest to test its backend functionality, authentication, phishing detection and adaptive training.
+
+### Test Coverage
+
+| Test Area | Test Cases |
+|---|---:|
+| CSRF protection | 3 |
+| Registration | 7 |
+| Login | 8 |
+| Logout | 6 |
+| Session management | 5 |
+| Email parser | 10 |
+| Phishing analyser | 13 |
+| Email upload | 8 |
+| Analysis history | 8 |
+| Simulation API | 6 |
+| Adaptive scoring | 13 |
+| Training integration | 10 |
+| **Total** | **97** |
+
+### Latest Verified Test Result
+
+**97 tests passed — 18 November 2026**
+
+All 97 automated tests passed in the completed local integration.
+
+To run the tests:
 
 ```powershell
 python -m pip install pytest
-```
-
-Run the test suite:
-
-```powershell
 python -m pytest tests/ -q
 ```
 
-### Security
+These results demonstrate that the functionality covered by the tests behaves as expected. They do not establish real-world phishing detection accuracy or prove that the application is free from security vulnerabilities.
 
-Each developer must generate their own `SECRET_KEY`. Never commit `.env` files, local databases or virtual environments to GitHub.
+## Team Responsibilities
+
+| Team Member | Responsibility | Development Branch |
+|---|---|---|
+| G-Hack | Backend development, testing and integration | `backend-G` |
+| Jackie & Rawlings | Frontend HTML, CSS and JavaScript | `frontend-Jackie-Rolly` |
+| Eunice | Phishing simulation scenarios | `simulations-Eunice` |
+| Laximan | Adaptive scoring and training | `adaptive-developer-Laximan` |
+| Claudia | Scrum Master, project coordination and documentation | `documentation-Claudia` |
+
+The team used GitHub branches to organise development work. The completed application was integrated through the `final-integration` branch and merged into `main` using pull request #4.
+
+Earlier development branches and commits have been retained as evidence of the group's work.
+
+## GitHub Collaboration Guidelines
+
+1. Pull the latest `main` branch before starting new development.
+2. Create a new feature branch from `main`.
+3. Make and test changes locally.
+4. Commit changes with descriptive messages.
+5. Push the feature branch to GitHub.
+6. Create a pull request for review and integration.
+7. Do not commit credentials, `.env` files, databases or virtual environments.
+
+### Common Git Commands
+
+```bash
+git switch main
+git pull origin main
+git switch -c feature-name
+git status
+git add .
+git commit -m "Describe your changes"
+git push -u origin feature-name
+```
+
+Existing development branches are retained for project history and collaboration evidence.
+
+## Security and Limitations
+
+PhishMirror incorporates password hashing, session authentication, CSRF protection and user-specific records.
+
+However, the application has limitations:
+
+- Rule-based phishing detection may produce false positives and false negatives.
+- The analyser cannot guarantee that a message is legitimate or malicious.
+- Training adapts through predefined scoring and difficulty rules rather than machine learning.
+- The application is intended for educational use and local testing.
+- Further security assessment and real-world evaluation would be needed before production deployment.
 
 ## Project Status
 
-**In development**
+**Core application integrated and automated tests passing.**
 
-University group software development project.
+- Backend integrated
+- Frontend integrated
+- Email detection implemented
+- Adaptive training implemented
+- SQLite integration completed
+- 97 automated tests passed
+- Pull request #4 merged into `main`
+
+The remaining university assessment work includes evaluating results, documenting the development process and presenting evidence of teamwork, Agile/Scrum practices and testing.
+
+---
+
+**Project:** PhishMirror  
+**Type:** UWL University Group Software Development Project  
+**Repository:** https://github.com/G-Hack-Sec/PhishMirror  
+**Last updated:** 18 November 2026
