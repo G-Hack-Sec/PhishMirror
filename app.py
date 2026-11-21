@@ -345,5 +345,9 @@ def get_training_progress():
         "history": history  # All completed assessments
     }), 200
 
+@app.route("/privacy")
+def privacy_page():
+    return render_template("privacy.html")
+
 if __name__ == "__main__":# Only start the development server when this file is executed directly.
     app.run(debug=True)# Debug mode is only for local development.

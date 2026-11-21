@@ -1,79 +1,201 @@
-
 .register-page .login-info h1 {
-    font-size: 42px;                         /* Match the large Figma heading */
-    line-height: 1.4;                        /* Space the heading across two lines */
+    font-size: 42px;
+    /* Match the large Figma heading */
+    line-height: 1.4;
+    /* Space the heading across two lines */
 }
 
 .register-page .login-form-container {
-    max-width: 440px;                        /* Match the Figma registration form width */
+    max-width: 440px;
+    /* Match the Figma registration form width */
 }
 
 .register-page #register-form {
-    display: flex;                          /* Enable flexible form layout */
-    flex-direction: column;                 /* Stack all form elements vertically */
-    gap: 12px;                              /* Add consistent spacing between elements */
+    display: flex;
+    /* Enable flexible form layout */
+    flex-direction: column;
+    /* Stack all form elements vertically */
+    gap: 12px;
+    /* Add consistent spacing between elements */
 }
 
 .register-page #register-form label {
-    color: #F8FAFC;                         /* Use white text for field labels */
-    font-size: 14px;                        /* Set the label size */
-    font-weight: 500;                       /* Make labels slightly bolder */
+    color: #F8FAFC;
+    /* Use white text for field labels */
+    font-size: 14px;
+    /* Set the label size */
+    font-weight: 500;
+    /* Make labels slightly bolder */
 }
 
 .register-page #register-form input[type="text"],
 .register-page #register-form input[type="email"],
 .register-page #register-form input[type="password"] {
-    width: 100%;                            /* Fill the available form width */
-    padding: 15px;                          /* Add space inside each input */
-    background-color: #0B1120;             /* Match the Figma input background */
-    border: 1px solid #26354A;             /* Add a subtle input border */
-    border-radius: 8px;                     /* Round the input corners */
-    color: #F8FAFC;                         /* Display entered text in white */
-    font-size: 14px;                        /* Set the input text size */
-    box-sizing: border-box;                 /* Include padding within the width */
+    width: 100%;
+    /* Fill the available form width */
+    padding: 15px;
+    /* Add space inside each input */
+    background-color: #0B1120;
+    /* Match the Figma input background */
+    border: 1px solid #26354A;
+    /* Add a subtle input border */
+    border-radius: 8px;
+    /* Round the input corners */
+    color: #F8FAFC;
+    /* Display entered text in white */
+    font-size: 14px;
+    /* Set the input text size */
+    box-sizing: border-box;
+    /* Include padding within the width */
 }
 
 .register-page #register-form input:focus {
-    outline: none;                          /* Remove the default browser outline */
-    border-color: #3B82F6;                 /* Highlight the selected field in blue */
+    outline: none;
+    /* Remove the default browser outline */
+    border-color: #3B82F6;
+    /* Highlight the selected field in blue */
 }
 
 .register-page .password-field {
-    position: relative;                     /* Position the visibility button inside the field */
+    position: relative;
+    /* Position the visibility button inside the field */
 }
 
 .register-page .password-toggle {
-    position: absolute;                     /* Position the button over the password input */
-    top: 50%;                               /* Move it halfway down the field */
-    right: 14px;                            /* Position it near the right edge */
-    transform: translateY(-50%);           /* Centre the button vertically */
-    background: none;                       /* Remove the button background */
-    border: none;                           /* Remove the button border */
-    color: #94A3B8;                         /* Apply muted icon colour */
-    cursor: pointer;                        /* Show a pointer when hovered */
+    position: absolute;
+    /* Position the button over the password input */
+    top: 50%;
+    /* Move it halfway down the field */
+    right: 14px;
+    /* Position it near the right edge */
+    transform: translateY(-50%);
+    /* Centre the button vertically */
+    background: none;
+    /* Remove the button background */
+    border: none;
+    /* Remove the button border */
+    color: #94A3B8;
+    /* Apply muted icon colour */
+    cursor: pointer;
+    /* Show a pointer when hovered */
 }
 
 .register-page .register-password-hint {
-    color: #94A3B8;                         /* Use muted text for password guidance */
-    font-size: 12px;                        /* Keep the guidance compact */
-    margin: 8px 0 12px;                     /* Add spacing around the guidance */
+    color: #94A3B8;
+    /* Use muted text for password guidance */
+    font-size: 12px;
+    /* Keep the guidance compact */
+    margin: 8px 0 12px;
+    /* Add spacing around the guidance */
 }
 
 .register-page .register-terms {
-    color: #94A3B8;                         /* Use muted text for the registration notice */
-    font-size: 12px;                        /* Keep the notice compact */
-    line-height: 1.5;                       /* Improve readability */
-    margin: 0 0 10px;                       /* Add spacing before the Register button */
+    color: #94A3B8;
+    /* Use muted text for the registration notice */
+    font-size: 12px;
+    /* Keep the notice compact */
+    line-height: 1.5;
+    /* Improve readability */
+    margin: 0 0 10px;
+    /* Add spacing before the Register button */
 }
 
 .register-page .login-submit {
-    margin-top: 0;                          /* Keep the Register button aligned with the form */
+    margin-top: 0;
+    /* Keep the Register button aligned with the form */
 }
 
 .register-page .login-register {
-    margin-top: 22px;                       /* Separate the Login link from the Register button */
+    margin-top: 22px;
+    /* Separate the Login link from the Register button */
 }
 
 .register-page .login-security-note {
-    margin-top: 28px;                       /* Add spacing above the security message */
+    margin-top: 28px;
+    /* Add spacing above the security message */
+}
+
+
+/* Registration consent section */
+.register-page .register-consent {
+    display: flex;
+    /* Arrange consent options vertically */
+    flex-direction: column;
+    /* Place each checkbox on its own row */
+    gap: 16px;
+    /* Separate the two consent options */
+    margin: 8px 0 16px;
+    /* Add spacing around the section */
+}
+
+/* Individual consent option */
+.register-page #register-form .register-consent-option {
+    display: flex;
+    /* Align checkbox and text horizontally */
+    align-items: flex-start;
+    /* Align checkbox with the first text line */
+    gap: 12px;
+    /* Separate checkbox from text */
+    color: #CBD5E1;
+    /* Use readable text colour */
+    font-size: 13px;
+    /* Keep consent text compact */
+    font-weight: 400;
+    /* Use normal font weight */
+    line-height: 1.6;
+    /* Improve readability */
+    cursor: pointer;
+    /* Make the label clickable */
+}
+
+/* Consent checkboxes */
+.register-page #register-form .register-consent-option input[type="checkbox"] {
+    flex: 0 0 18px;
+    /* Prevent the checkbox from shrinking */
+    width: 18px;
+    /* Set checkbox width */
+    height: 18px;
+    /* Set checkbox height */
+    margin: 2px 0 0;
+    /* Align checkbox with text */
+    accent-color: #3B82F6;
+    /* Match the PhishMirror blue */
+    cursor: pointer;
+    /* Show clickable cursor */
+}
+
+/* Consent text */
+.register-page .register-consent-option span {
+    flex: 1;
+    /* Allow text to use remaining width */
+}
+
+/* Privacy Notice link */
+.register-page .register-consent-option a {
+    color: #60A5FA;
+    /* Use accessible blue link colour */
+    text-decoration: underline;
+    /* Make the link identifiable */
+}
+
+/* Privacy Notice hover */
+.register-page .register-consent-option a:hover {
+    color: #93C5FD;
+    /* Lighten link on hover */
+}
+
+/* Required and optional labels */
+.register-page .register-consent-option strong {
+    color: #94A3B8;
+    /* Use muted label colour */
+    font-weight: 500;
+    /* Add subtle emphasis */
+}
+
+/* Keyboard accessibility */
+.register-page .register-consent-option input[type="checkbox"]:focus-visible {
+    outline: 2px solid #60A5FA;
+    /* Highlight keyboard focus */
+    outline-offset: 3px;
+    /* Separate outline from checkbox */
 }

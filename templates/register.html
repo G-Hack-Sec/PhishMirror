@@ -86,8 +86,31 @@
                     <p class="register-password-hint">Use 8+ characters with letters, numbers and symbols.</p>
                     <!-- Display password guidance -->
 
-                    <p class="register-terms">By registering, you agree to our Terms of Service<br>and Privacy Policy.
-                    </p> <!-- Display the registration notice -->
+
+                    <div class="register-consent"> <!-- Group registration privacy choices -->
+
+                        <label class="register-consent-option" for="privacy_acknowledged">
+                            <input type="checkbox" id="privacy_acknowledged" name="privacy_acknowledged" value="true"
+                                required>
+                            <span>
+                                I acknowledge that I have read the
+                                <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Notice</a>
+                                and understand how my personal data will be processed.
+                                <strong>(Required)</strong>
+                            </span>
+                        </label>
+
+                        <label class="register-consent-option" for="marketing_consent">
+                            <input type="checkbox" id="marketing_consent" name="marketing_consent" value="true">
+                            <span>
+                                I agree to receive optional marketing emails and updates
+                                from PhishMirror. I can withdraw my consent at any time.
+                                <strong>(Optional)</strong>
+                            </span>
+                        </label>
+
+                    </div> <!-- End registration privacy choices -->
+
 
                     <button type="submit" class="login-submit">Register</button> <!-- Submit registration details -->
 

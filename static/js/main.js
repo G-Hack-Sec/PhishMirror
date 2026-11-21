@@ -35,41 +35,55 @@ async function apiRequest(endpoint, method = "GET", data = null) { // Create a r
 }
 
 
-const registerForm = document.getElementById("register-form"); // Find the registration form using its HTML ID
 
-if (registerForm) { // Run this code only when the registration form exists on the current page
+const registerForm = document.getElementById("register-form"); // Find the registration form
 
-    registerForm.addEventListener("submit", async function (event) { // Listen for the user clicking Register
+if (registerForm) { // Run only on the registration page
 
-        event.preventDefault(); // Stop the browser from submitting the form and reloading the page
+    registerForm.addEventListener("submit", async function (event) { // Handle registration submission
 
-        const username = document.getElementById("username").value.trim(); // Read the username and remove surrounding spaces
+        event.preventDefault(); // Prevent the browser from reloading
 
-        const email = document.getElementById("email").value.trim(); // Read the email address and remove surrounding spaces
+        const username = document.getElementById("username").value.trim(); // Read username
+        const email = document.getElementById("email").value.trim(); // Read email address
+        const password = document.getElementById("password").value; // Read password
 
-        const password = document.getElementById("password").value; // Read the password without changing its characters
+        const privacyAcknowledged = document.getElementById("privacy_acknowledged").checked; // Read required privacy acknowledgement
+        const marketingConsent = document.getElementById("marketing_consent").checked; // Read optional marketing consent
 
-        try { // Attempt to register the user through Flask
+        const message = document.getElementById("register-message"); // Find registration feedback element
 
-            const result = await apiRequest("/register", "POST", { // Send a POST request to your existing registration API
-                username: username, // Send the username as JSON
-                email: email, // Send the email address as JSON
-                password: password // Send the password as JSON
+        if (!privacyAcknowledged) { // Check required acknowledgement
+            message.textContent = "Please acknowledge the Privacy Notice before registering."; // Explain requirement
+            message.style.color = "#F87171"; // Display error in red
+            return; // Stop registration
+        }
+
+        try { // Attempt registration through Flask
+
+            const result = await apiRequest("/register", "POST", { // Submit registration JSON
+                username: username, // Send username
+                email: email, // Send email address
+                password: password, // Send password
+                privacy_acknowledged: privacyAcknowledged, // Send privacy acknowledgement
+                marketing_consent: marketingConsent // Send optional marketing preference
             });
 
-            alert(result.message || "Registration successful!"); // Show the success message returned by Flask
+            message.textContent = result.message || "Registration successful!"; // Display success message
+            message.style.color = "#4ADE80"; // Display success in green
 
-            window.location.href = "/login-page"; // Redirect the user to the login page
+            window.location.href = "/login-page"; // Redirect to login page
 
-        } catch (error) { // Handle registration errors returned by Flask
+        } catch (error) { // Handle backend registration errors
 
-            alert(error.message); // Display the error, such as an email already being registered
+            message.textContent = error.message; // Display Flask error message
+            message.style.color = "#F87171"; // Display error in red
 
-        } // Finish error handling
+        }
 
-    }); // Finish the registration form event listener
+    });
 
-} // Finish checking whether the registration form exists
+}
 
 document.addEventListener("DOMContentLoaded", () => { // Wait until HTML loads
     const logoutBtn = document.getElementById("logout-btn"); // Find Logout button
